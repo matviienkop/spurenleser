@@ -1,0 +1,12 @@
+menu "Board diagnostics"
+    config DIAG_TEST_SD
+        bool "Test an inserted microSD card (read-only)"
+        default n
+        help
+            Enable only with a card inserted for the diagnostic run.
+            Remove the card before flashing, then insert it with power disconnected.
+    config DIAG_GNSS_SECONDS
+        int "GNSS observation duration in seconds"
+        range 30 1800
+        default 300
+endmenu

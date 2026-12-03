@@ -1,0 +1,29 @@
+name: Firmware
+on:
+  push:
+    paths: ['tracker-firmware/**', 'board-diagnostics/**', '.github/workflows/firmware.yml']
+  pull_request:
+    paths: ['tracker-firmware/**', 'board-diagnostics/**', '.github/workflows/firmware.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.1.1
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Build tracker and diagnostic firmware
+        run: |
+          . /opt/esp/idf/export.sh
+          idf.py -C tracker-firmware build
+          idf.py -C board-diagnostics build
+      - name: Run host tests
+        run: |
+          bash tracker-firmware/tests/run.sh
+          cc -Wall -Wextra -Werror -I board-diagnostics/main board-diagnostics/tests/gnss_fields_test.c -o /tmp/spurtrak-gnss-test
+          /tmp/spurtrak-gnss-test
