@@ -29,8 +29,8 @@
           "body": "Choose a day and move the time slider to inspect recorded points along the route."
         },
         {
-          "title": "Manage trackers",
-          "body": "Add a prepared tracker over Bluetooth, rename it and check which settings the device has confirmed."
+          "title": "Add a tracker over Bluetooth",
+          "body": "The app finds nearby trackers, guides you through setup and links the device to your account. You do not need to type a device ID or scan a QR code. After setup, you can rename the tracker and manage its settings."
         },
         {
           "title": "Lock the app",
@@ -88,7 +88,7 @@
     },
     "hardware": {
       "title": "Hardware and power",
-      "body": "The firmware targets the LILYGO T-SIM7000G board revision 20200415. These are target intervals for recording positions and attempting uploads. GPS acquisition and cellular operations can delay both.",
+      "body": "Firmware is currently available for one board only: LILYGO T-SIM7000G, PCB revision 20200415. Other boards are not yet supported. The table shows target intervals for recording positions and attempting uploads. GPS acquisition and cellular operations can delay both.",
       "tableHeaders": [
         "Power and motion",
         "Record",
@@ -127,11 +127,11 @@
         },
         {
           "title": "Prepare the board",
-          "body": "Use the firmware guide to build and flash the image over USB. Provision the board with its own device credentials and use a SIM with compatible SMS and packet data service."
+          "body": "Use a LILYGO T-SIM7000G, PCB revision 20200415, the only board currently supported. Follow the firmware guide to flash it over USB and provision its device credentials. Use a SIM with compatible SMS and packet data service."
         },
         {
-          "title": "Connect the app",
-          "body": "Build and install the app on Android 8 or later. Set your server address, add the tracker over Bluetooth and verify the first position outdoors."
+          "title": "Add the tracker in the app",
+          "body": "Install the app on Android 8 or later and sign in to your server. Open Devices and tap add: the app discovers the prepared tracker over Bluetooth and guides you through configuration and account attachment. Verify the first position outdoors."
         }
       ],
       "links": [
@@ -204,8 +204,8 @@
           "body": "Выберите день и перемещайте ползунок времени, чтобы посмотреть записанные точки на маршруте."
         },
         {
-          "title": "Управлять трекерами",
-          "body": "Добавьте подготовленный трекер по Bluetooth, переименуйте его и проверьте, какие настройки он подтвердил."
+          "title": "Добавить трекер через Bluetooth",
+          "body": "Приложение находит трекеры рядом, проводит по шагам настройки и привязывает устройство к аккаунту. Вводить ID устройства или сканировать QR-код не нужно. После добавления можно переименовать трекер и изменить его настройки."
         },
         {
           "title": "Защитить доступ к приложению",
@@ -263,7 +263,7 @@
     },
     "hardware": {
       "title": "Плата и питание",
-      "body": "Прошивка рассчитана на плату LILYGO T-SIM7000G ревизии 20200415. В таблице указаны целевые интервалы записи координат и попыток отправки. Поиск спутников и работа мобильной сети могут увеличить эти интервалы.",
+      "body": "Сейчас прошивка есть только для одной платы: LILYGO T-SIM7000G, ревизия PCB 20200415. Другие платы пока не поддерживаются. В таблице указаны целевые интервалы записи координат и попыток отправки. Поиск спутников и работа мобильной сети могут увеличить эти интервалы.",
       "tableHeaders": [
         "Питание и движение",
         "Запись",
@@ -302,11 +302,11 @@
         },
         {
           "title": "Подготовьте плату",
-          "body": "Соберите прошивку и установите её через USB по инструкции. Привяжите к плате её собственные учётные данные. Для SIM-карты нужны SMS и совместимая мобильная передача данных."
+          "body": "Используйте LILYGO T-SIM7000G ревизии PCB 20200415. Это единственная плата, для которой сейчас есть прошивка. Установите её через USB и подготовьте учётные данные устройства по инструкции. Для SIM-карты нужны SMS и совместимая мобильная передача данных."
         },
         {
-          "title": "Подключите приложение",
-          "body": "Соберите и установите приложение на Android 8 или новее. Укажите адрес сервера, добавьте трекер по Bluetooth и проверьте первую отправку координат на улице."
+          "title": "Добавьте трекер в приложении",
+          "body": "Установите приложение на Android 8 или новее и войдите в аккаунт на своём сервере. Откройте «Устройства» и нажмите кнопку добавления: приложение найдёт подготовленный трекер через Bluetooth, проведёт по настройке и привяжет его к аккаунту. Проверьте первую отправку координат на улице."
         }
       ],
       "links": [
@@ -379,8 +379,8 @@
           "body": "Оберіть день і пересувайте повзунок часу, щоб переглянути записані точки маршруту."
         },
         {
-          "title": "Керувати трекерами",
-          "body": "Додайте підготовлений трекер через Bluetooth, перейменуйте його й перевірте, які налаштування він підтвердив."
+          "title": "Додати трекер через Bluetooth",
+          "body": "Застосунок знаходить трекери поблизу, проводить кроками налаштування й прив’язує пристрій до облікового запису. Вводити ID пристрою чи сканувати QR-код не потрібно. Після додавання можна перейменувати трекер і змінити його налаштування."
         },
         {
           "title": "Захистити доступ до застосунку",
@@ -438,7 +438,7 @@
     },
     "hardware": {
       "title": "Плата й живлення",
-      "body": "Прошивка призначена для плати LILYGO T-SIM7000G ревізії 20200415. У таблиці наведено цільові інтервали запису координат і спроб надсилання. Пошук супутників і робота мобільної мережі можуть збільшити ці інтервали.",
+      "body": "Наразі прошивка є лише для однієї плати: LILYGO T-SIM7000G, ревізія PCB 20200415. Інші плати поки не підтримуються. У таблиці наведено цільові інтервали запису координат і спроб надсилання. Пошук супутників і робота мобільної мережі можуть збільшити ці інтервали.",
       "tableHeaders": [
         "Живлення й рух",
         "Запис",
@@ -477,11 +477,11 @@
         },
         {
           "title": "Підготуйте плату",
-          "body": "Зберіть прошивку й установіть її через USB за інструкцією. Призначте платі її власні облікові дані. SIM-картка має підтримувати SMS і сумісну мобільну передачу даних."
+          "body": "Використовуйте LILYGO T-SIM7000G ревізії PCB 20200415. Це єдина плата, для якої зараз є прошивка. Установіть її через USB та підготуйте облікові дані пристрою за інструкцією. SIM-картка має підтримувати SMS і сумісну мобільну передачу даних."
         },
         {
-          "title": "Під'єднайте застосунок",
-          "body": "Зберіть і встановіть застосунок на Android 8 або новішу версію. Укажіть адресу сервера, додайте трекер через Bluetooth і перевірте перше надсилання координат надворі."
+          "title": "Додайте трекер у застосунку",
+          "body": "Установіть застосунок на Android 8 або новішу версію та ввійдіть до облікового запису на власному сервері. Відкрийте список пристроїв і натисніть кнопку додавання: застосунок знайде підготовлений трекер через Bluetooth, проведе налаштування та прив’яже його до облікового запису. Перевірте перше надсилання координат надворі."
         }
       ],
       "links": [
