@@ -4,7 +4,7 @@ Spurtrak has one account system and separate credentials for users and devices. 
 
 ```mermaid
 flowchart LR
-    A[Android app] -->|User session over HTTPS| B[Go API]
+    A[Android app] -->|User session over HTTPS| B[Java / Spring Boot API]
     A -->|Authenticated Bluetooth| T[ESP32 tracker]
     T -->|Device token over cellular HTTPS| B
     B --> M[(MongoDB replica set)]
