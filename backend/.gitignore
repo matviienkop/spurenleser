@@ -1,7 +1,0 @@
-/bin/
-/.env
-/.env.*
-/secrets/
-*.pem
-*.key
-/coverage.out
