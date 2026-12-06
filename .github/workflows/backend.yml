@@ -16,13 +16,15 @@ jobs:
         working-directory: backend
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
         with:
-          go-version-file: backend/go.mod
-          cache-dependency-path: backend/go.sum
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
       - name: Start disposable replica set
         run: |
-          docker run -d --name spurtrak-test-mongo --tmpfs /data/db --tmpfs /data/configdb -p 127.0.0.1:27129:27017 mongo:7 --replSet rs0 --bind_ip_all
+          docker run -d --name spurtrak-test-mongo --tmpfs /data/db --tmpfs /data/configdb -p 127.0.0.1:27129:27017 mongo:7@sha256:1f995ad6fdb93244a1addab1b58f934a0bc2f5643c38e02f5e9d7f0c7d227a7b --replSet rs0 --bind_ip_all
           for i in $(seq 1 30); do
             if docker exec spurtrak-test-mongo mongosh --quiet --eval 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)'; then break; fi
             sleep 1
@@ -33,11 +35,13 @@ jobs:
             sleep 1
           done
           exit 1
-      - run: go vet ./...
-      - run: go test -race -count=1 ./...
+      - run: mvn -B checkstyle:check
+      - run: mvn -B pmd:check
+      - run: mvn -B test
         env:
           TRACKER_TEST_MONGO_URI: mongodb://127.0.0.1:27129/?replicaSet=rs0&directConnection=true
-      - run: go build ./cmd/...
+      - run: mvn -B -DskipTests package
+      - run: docker build -t tracker-api:ci .
       - name: Remove disposable database
         if: always()
         run: docker rm -f spurtrak-test-mongo || true

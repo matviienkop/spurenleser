@@ -10,7 +10,7 @@ The hardware target is the LILYGO T-SIM7000G, PCB 20200415, with ESP32-WROVER-E 
 | --- | --- | --- |
 | [android-app](android-app/) | Android maps, accounts, Bluetooth onboarding and remote settings | 0.9.1 |
 | [tracker-firmware](tracker-firmware/) | GNSS, SMS, Bluetooth and cellular HTTPS exchange | 0.4.1 |
-| [backend](backend/) | Go API, device ownership, telemetry and command queue | Prototype |
+| [backend](backend/) | Java / Spring Boot API, device ownership, telemetry and command queue | Prototype |
 | [board-diagnostics](board-diagnostics/) | Separate ESP-IDF project for hardware checks | See component README |
 | [docs](docs/) | Architecture and hardware documentation | |
 
@@ -24,7 +24,7 @@ See [architecture](docs/architecture.md), [hardware](docs/hardware.md) and each 
 
 ## Development
 
-Each component has its own build configuration. Android requires JDK 17 and Android SDK 35. The backend uses the Go version in `backend/go.mod` and a MongoDB replica set. Firmware builds use ESP-IDF 6.1.1.
+Each component has its own build configuration. Android requires JDK 17 and Android SDK 35. The backend uses JDK 25, Maven and a MongoDB replica set. Firmware builds use ESP-IDF 6.1.1.
 
 ```sh
 # From android-app/
@@ -33,8 +33,9 @@ Each component has its own build configuration. Android requires JDK 17 and Andr
 ./gradlew pmdSource
 
 # From backend/
-go test ./...
-go vet ./...
+mvn test
+mvn checkstyle:check
+mvn pmd:check
 
 # From the repository root, after activating ESP-IDF
 idf.py -C tracker-firmware build
