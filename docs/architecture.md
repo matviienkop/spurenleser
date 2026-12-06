@@ -27,4 +27,4 @@ Deletion revokes the device before purging its events, SMS, challenges, queued c
 
 The Android app and tracker each have their own backend address. Changing one does not automatically redirect the other. The Android cache is scoped by server, account and device. An app refresh preserves unsaved edits; a pending write is distinct from a confirmed device state.
 
-The API is documented in [backend/README.md](../backend/README.md). Bluetooth authentication and onboarding are documented in [the firmware protocol](../tracker-firmware/docs/ble-protocol.md).
+The API is documented in [backend/README.md](https://github.com/matviienkop/spurtrak-backend#readme). Bluetooth authentication and onboarding are documented in [the firmware protocol](https://github.com/matviienkop/spurtrak-firmware/blob/main/docs/ble-protocol.md).
