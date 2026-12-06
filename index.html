@@ -49,7 +49,7 @@
     </section>
     <section class="features band" id="features" aria-labelledby="features-title">
       <div class="wrap"><h2 id="features-title">What you can do in the Android app</h2>
-      <div class="cards"><article><h3>Check the last position</h3><p>See the last reported point on the map, when it was recorded and the reported battery or power status.</p></article><article><h3>Review a route</h3><p>Choose a day and move the time slider to inspect recorded points along the route.</p></article><article><h3>Manage trackers</h3><p>Add a prepared tracker over Bluetooth, rename it and check which settings the device has confirmed.</p></article><article><h3>Lock the app</h3><p>Require biometrics or the phone&#x27;s screen-lock credential before reopening the app.</p></article></div></div>
+      <div class="cards"><article><h3>Check the last position</h3><p>See the last reported point on the map, when it was recorded and the reported battery or power status.</p></article><article><h3>Review a route</h3><p>Choose a day and move the time slider to inspect recorded points along the route.</p></article><article><h3>Add a tracker over Bluetooth</h3><p>The app finds nearby trackers, guides you through setup and links the device to your account. You do not need to type a device ID or scan a QR code. After setup, you can rename the tracker and manage its settings.</p></article><article><h3>Lock the app</h3><p>Require biometrics or the phone&#x27;s screen-lock credential before reopening the app.</p></article></div></div>
     </section>
     <section class="wrap block" id="screenshots" aria-labelledby="screenshots-title">
       <h2 id="screenshots-title">Android screenshots</h2>
@@ -105,7 +105,7 @@
       </section>
       <section class="wrap hardware" id="hardware" aria-labelledby="hardware-title">
         <div class="hardware-inner"><h2 id="hardware-title">Hardware and power</h2>
-        <p>The firmware targets the LILYGO T-SIM7000G board revision 20200415. These are target intervals for recording positions and attempting uploads. GPS acquisition and cellular operations can delay both.</p></div>
+        <p>Firmware is currently available for one board only: LILYGO T-SIM7000G, PCB revision 20200415. Other boards are not yet supported. The table shows target intervals for recording positions and attempting uploads. GPS acquisition and cellular operations can delay both.</p></div>
         <div class="cadence">
           <table aria-labelledby="hardware-title">
           <thead><tr><th scope="col">Power and motion</th><th scope="col">Record</th><th scope="col">Upload</th></tr></thead>
@@ -120,7 +120,7 @@
         <h2 id="start-title">Set up your first tracker</h2>
         <div class="start-links"><a class="text-link" href="https://github.com/matviienkop/spurtrak/blob/codex/docs-and-current-features-20261206/docs/getting-started.md">Read the setup guide <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/matviienkop/spurtrak-android-client/blob/codex/docs-and-current-features-20261206/docs/building.md">Build the Android app <span aria-hidden="true">↗</span></a></div>
       </div>
-      <ol class="steps"><li><h3>Start the backend</h3><p>Run the Spring Boot API with a MongoDB replica set and give it an HTTPS address reachable by both Android and the tracker&#x27;s mobile network.</p></li><li><h3>Prepare the board</h3><p>Use the firmware guide to build and flash the image over USB. Provision the board with its own device credentials and use a SIM with compatible SMS and packet data service.</p></li><li><h3>Connect the app</h3><p>Build and install the app on Android 8 or later. Set your server address, add the tracker over Bluetooth and verify the first position outdoors.</p></li></ol>
+      <ol class="steps"><li><h3>Start the backend</h3><p>Run the Spring Boot API with a MongoDB replica set and give it an HTTPS address reachable by both Android and the tracker&#x27;s mobile network.</p></li><li><h3>Prepare the board</h3><p>Use a LILYGO T-SIM7000G, PCB revision 20200415, the only board currently supported. Follow the firmware guide to flash it over USB and provision its device credentials. Use a SIM with compatible SMS and packet data service.</p></li><li><h3>Add the tracker in the app</h3><p>Install the app on Android 8 or later and sign in to your server. Open Devices and tap add: the app discovers the prepared tracker over Bluetooth and guides you through configuration and account attachment. Verify the first position outdoors.</p></li></ol>
     </section>
     <section class="band" id="docs" aria-labelledby="docs-title">
       <div class="wrap block">
