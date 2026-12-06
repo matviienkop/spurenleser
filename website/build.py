@@ -12,7 +12,7 @@ SITE = "https://matviienkop.github.io/spurtrak/"
 GITHUB = "https://github.com/matviienkop/"
 BRANCH = "codex/docs-and-current-features-20261206"
 LANGUAGES = {"en": "English", "ru": "Русский", "uk": "Українська"}
-SECTIONS = ("features", "screenshots", "system", "hardware", "start", "docs")
+SECTIONS = ("features", "tracker", "screenshots", "system", "hardware", "limits", "start", "docs")
 SHOTS = ("map-portrait", "history-portrait", "devices-portrait", "tracker-actions",
          "rename-tracker", "history-landscape")
 
@@ -160,6 +160,10 @@ def render(lang, t):
       <div class="wrap"><h2 id="features-title">{escape(t["features"]["title"])}</h2>
       <div class="cards">{cards(t["features"]["items"])}</div></div>
     </section>
+    <section class="wrap block" id="tracker" aria-labelledby="tracker-title">
+      <h2 id="tracker-title">{escape(t["tracker"]["title"])}</h2>
+      <div class="cards">{cards(t["tracker"]["items"])}</div>
+    </section>
     <section class="wrap block" id="screenshots" aria-labelledby="screenshots-title">
       <h2 id="screenshots-title">{escape(t["screenshots"]["title"])}</h2>
       <p class="note">{escape(t["screenshots"]["notice"])}</p>
@@ -180,6 +184,10 @@ def render(lang, t):
         </div>
       </section>
     </div>
+    <section class="wrap block" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">{escape(t["limits"]["title"])}</h2>
+      <div class="cards">{cards(t["limits"]["items"])}</div>
+    </section>
     <section class="wrap block getting-started" id="start" aria-labelledby="start-title">
       <div>
         <h2 id="start-title">{escape(t["start"]["title"])}</h2>

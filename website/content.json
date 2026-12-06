@@ -4,9 +4,11 @@
     "description": "Build your tracker, run your own server and follow its reported positions in the Android app.",
     "nav": [
       "Android app",
+      "Tracker",
       "Screenshots",
       "System",
       "Hardware",
+      "Limits",
       "Get started",
       "Documentation"
     ],
@@ -35,6 +37,14 @@
         {
           "title": "Lock the app",
           "body": "Require biometrics or the phone's screen-lock credential before reopening the app."
+        },
+        {
+          "title": "Configure nearby or remotely",
+          "body": "Change tracker settings over authenticated Bluetooth or through the server command queue. The server stores the latest confirmed settings. The app can also prepare an SMS draft that you send yourself."
+        },
+        {
+          "title": "Choose your map",
+          "body": "Use OpenStreetMap without an API key or Google Maps with a configured key. The app supports light and dark themes and portrait and landscape layouts."
         }
       ]
     },
@@ -172,6 +182,56 @@
       "language": "Language",
       "close": "Close screenshot",
       "enlarge": "Enlarge screenshot"
+    },
+    "tracker": {
+      "title": "What the tracker does",
+      "items": [
+        {
+          "title": "Request a position by SMS",
+          "body": "Authorized senders can use LOC to receive the last known coordinates, their age when available and a Google Maps link. STATUS reports device status. Location replies are sent only on request; LOC does not guarantee a fresh fix."
+        },
+        {
+          "title": "Update automatically over the air",
+          "body": "The tracker checks for new firmware over cellular HTTPS on external power or with a fresh battery estimate above 70%. It checks the signature and board compatibility, finishes or aborts the update before sleeping, and rolls back if the new firmware fails startup."
+        },
+        {
+          "title": "Keep records without mobile internet",
+          "body": "Positions and events go to microSD, with internal flash as fallback. The tracker uploads queued records after connectivity returns. Flash holds roughly 3,580 events and overwrites the oldest when full; SD archives need manual retention management."
+        },
+        {
+          "title": "Report faults and recover the modem",
+          "body": "The server receives GNSS search time, last-fix age, cellular signal readings, restart reasons and upload errors. Repeated cellular link failures trigger network reattachment and then a modem power cycle. Diagnostics arrive through the same connection as positions."
+        }
+      ]
+    },
+    "limits": {
+      "title": "Before you build",
+      "items": [
+        {
+          "title": "GSM/2G service is required",
+          "body": "The current firmware uses GSM/2G for SMS and mobile data. It does not use the modem’s LTE-M or NB-IoT capabilities. Check local 2G coverage and SIM support. Mobile data and SMS may incur carrier charges."
+        },
+        {
+          "title": "Commands can wait for wake-up",
+          "body": "A sleeping tracker cannot receive commands or detect movement or a newly connected power supply. It checks again on timer wake or manual reset, so the start of a trip may be missed. Server commands run at the next tracker exchange."
+        },
+        {
+          "title": "Battery charge is an estimate",
+          "body": "Charge is estimated from battery voltage. This board disconnects the measurement circuit from the cell under USB power, so charge may be unavailable while plugged in. External power status does not prove that the cell is charging."
+        },
+        {
+          "title": "A route connects recorded samples",
+          "body": "Lines do not follow roads or reconstruct missing travel. The app breaks the line across gaps over 30 minutes. Buildings and poor satellite reception can leave gaps or inaccurate points. Refreshing the map reads the server; it does not request a new fix."
+        },
+        {
+          "title": "The app currently uses Russian",
+          "body": "This website is available in English, Russian and Ukrainian. The Android app currently has a Russian interface and runs on Android 8 or later."
+        },
+        {
+          "title": "Your server, external map providers",
+          "body": "Telemetry and received SMS are stored on your chosen server. The selected map provider receives the geographic areas you view. Google sign-in uses Google services when configured. The app does not upload the phone’s location or download offline map regions."
+        }
+      ]
     }
   },
   "ru": {
@@ -179,9 +239,11 @@
     "description": "Соберите трекер, запустите собственный сервер и просматривайте координаты в приложении Android.",
     "nav": [
       "Приложение",
+      "Трекер",
       "Скриншоты",
       "Устройство системы",
       "Плата и питание",
+      "Ограничения",
       "Установка",
       "Документация"
     ],
@@ -210,6 +272,14 @@
         {
           "title": "Защитить доступ к приложению",
           "body": "Можно включить блокировку приложения и открывать его по биометрии или с помощью кода разблокировки телефона."
+        },
+        {
+          "title": "Настроить рядом или удалённо",
+          "body": "Меняйте настройки трекера через защищённое подключение Bluetooth или очередь команд на сервере. Сервер хранит последние подтверждённые настройки. Приложение также может подготовить SMS, которое вы отправите сами."
+        },
+        {
+          "title": "Выбрать карту",
+          "body": "Используйте OpenStreetMap без API-ключа или Google Maps с настроенным ключом. В приложении есть светлая и тёмная темы, портретная и альбомная ориентации."
         }
       ]
     },
@@ -347,6 +417,56 @@
       "language": "Язык",
       "close": "Закрыть скриншот",
       "enlarge": "Увеличить скриншот"
+    },
+    "tracker": {
+      "title": "Что умеет трекер",
+      "items": [
+        {
+          "title": "Ответить на запрос по SMS",
+          "body": "Авторизованный отправитель может запросить командой LOC последние известные координаты, их возраст, если он известен, и ссылку на Google Maps. STATUS возвращает состояние устройства. Координаты по SMS отправляются только по запросу; LOC не гарантирует новое измерение."
+        },
+        {
+          "title": "Обновиться по воздуху автоматически",
+          "body": "Трекер проверяет новые прошивки через мобильную сеть по HTTPS при внешнем питании или свежей оценке заряда выше 70%. Он проверяет подпись и совместимость платы, завершает или отменяет обновление до ухода в сон. Если новая прошивка не проходит проверку запуска, плата возвращается к предыдущей."
+        },
+        {
+          "title": "Сохранить записи без мобильного интернета",
+          "body": "Координаты и события сохраняются на microSD, а при её недоступности во внутренней памяти. После восстановления связи трекер отправляет накопленные записи. Во флеш-памяти помещается около 3580 событий; при заполнении старые перезаписываются. Архивы на SD нужно очищать самостоятельно."
+        },
+        {
+          "title": "Передать диагностику и восстановить модем",
+          "body": "На сервер поступают время поиска спутников, возраст последней координаты, уровень сигнала сети, причины перезапусков и ошибки отправки. При повторных сбоях мобильного соединения плата заново подключается к сети, затем перезапускает модем. Диагностика передаётся по тому же каналу, что и координаты."
+        }
+      ]
+    },
+    "limits": {
+      "title": "Что учесть перед сборкой",
+      "items": [
+        {
+          "title": "Нужна сеть GSM/2G",
+          "body": "Текущая прошивка использует GSM/2G для SMS и передачи данных. Возможности LTE-M и NB-IoT модема пока не используются. Проверьте покрытие 2G и поддержку вашей SIM-картой. Оператор может взимать плату за интернет и SMS."
+        },
+        {
+          "title": "Команды могут ждать пробуждения",
+          "body": "Во сне трекер не принимает команды, не определяет движение и подключение внешнего питания. Проверка происходит после пробуждения по таймеру или ручного сброса, поэтому начало поездки может пропасть. Команды с сервера выполняются при следующем обмене с трекером."
+        },
+        {
+          "title": "Заряд определяется приблизительно",
+          "body": "Процент рассчитывается по напряжению аккумулятора. При USB-питании схема этой платы отключает измерительную цепь от батареи, поэтому заряд может быть недоступен. Признак внешнего питания сам по себе не подтверждает зарядку аккумулятора."
+        },
+        {
+          "title": "Маршрут соединяет измеренные точки",
+          "body": "Линии не привязываются к дорогам и не восстанавливают пропущенные участки пути. При разрывах более 30 минут приложение прерывает линию. Здания и плохой приём спутников могут приводить к пропускам или неточным точкам. Обновление карты читает сервер, а не запрашивает новое измерение."
+        },
+        {
+          "title": "Приложение пока на русском",
+          "body": "Сайт доступен на русском, английском и украинском языках. В приложении Android сейчас русский интерфейс. Для установки нужен Android 8 или новее."
+        },
+        {
+          "title": "Свой сервер и внешние карты",
+          "body": "Телеметрия и полученные SMS хранятся на выбранном вами сервере. Поставщик карты получает сведения о просматриваемых областях. Вход через Google использует сервисы Google, если он настроен. Приложение не отправляет местоположение телефона и не скачивает области карт для автономной работы."
+        }
+      ]
     }
   },
   "uk": {
@@ -354,9 +474,11 @@
     "description": "Зберіть трекер, запустіть власний сервер і переглядайте координати в застосунку Android.",
     "nav": [
       "Застосунок",
+      "Трекер",
       "Знімки екрана",
       "Будова системи",
       "Плата й живлення",
+      "Обмеження",
       "Налаштування",
       "Документація"
     ],
@@ -385,6 +507,14 @@
         {
           "title": "Захистити доступ до застосунку",
           "body": "Увімкніть блокування застосунку, щоб відкривати його за допомогою біометрії або коду розблокування телефона."
+        },
+        {
+          "title": "Налаштувати поруч або віддалено",
+          "body": "Змінюйте налаштування трекера через захищене з’єднання Bluetooth або чергу команд на сервері. Сервер зберігає останні підтверджені налаштування. Застосунок також може підготувати SMS, яке ви надішлете самі."
+        },
+        {
+          "title": "Вибрати мапу",
+          "body": "Використовуйте OpenStreetMap без API-ключа або Google Maps із налаштованим ключем. Застосунок підтримує світлу й темну теми, портретну й альбомну орієнтації."
         }
       ]
     },
@@ -522,6 +652,56 @@
       "language": "Мова",
       "close": "Закрити знімок",
       "enlarge": "Збільшити знімок"
+    },
+    "tracker": {
+      "title": "Що вміє трекер",
+      "items": [
+        {
+          "title": "Відповісти на запит через SMS",
+          "body": "Авторизований відправник може командою LOC отримати останні відомі координати, їхній вік, якщо він відомий, і посилання на Google Maps. STATUS повертає стан пристрою. Координати через SMS надсилаються лише на запит; LOC не гарантує нового вимірювання."
+        },
+        {
+          "title": "Оновитися автоматично через мережу",
+          "body": "Трекер перевіряє нові прошивки через мобільну мережу за HTTPS за зовнішнього живлення або свіжої оцінки заряду понад 70%. Він перевіряє підпис і сумісність плати, завершує або скасовує оновлення перед сном. Якщо нова прошивка не проходить перевірку запуску, плата повертається до попередньої."
+        },
+        {
+          "title": "Зберегти записи без мобільного інтернету",
+          "body": "Координати й події зберігаються на microSD, а якщо вона недоступна, у внутрішній пам’яті. Після відновлення зв’язку трекер надсилає накопичені записи. Флеш-пам’ять вміщує близько 3580 подій; після заповнення старі перезаписуються. Архіви на SD потрібно очищати самостійно."
+        },
+        {
+          "title": "Надіслати діагностику й відновити модем",
+          "body": "Сервер отримує час пошуку супутників, вік останньої координати, рівень сигналу мережі, причини перезапусків і помилки надсилання. За повторних збоїв мобільного з’єднання плата повторно під’єднується до мережі, потім перезапускає модем. Діагностика надходить тим самим каналом, що й координати."
+        }
+      ]
+    },
+    "limits": {
+      "title": "Що врахувати перед збиранням",
+      "items": [
+        {
+          "title": "Потрібна мережа GSM/2G",
+          "body": "Поточна прошивка використовує GSM/2G для SMS і передачі даних. Можливості LTE-M та NB-IoT модема поки не використовуються. Перевірте покриття 2G і підтримку вашою SIM-карткою. Оператор може стягувати плату за інтернет і SMS."
+        },
+        {
+          "title": "Команди можуть чекати пробудження",
+          "body": "Під час сну трекер не приймає команди, не визначає рух і під’єднання зовнішнього живлення. Він перевіряє їх після пробудження за таймером або ручного скидання, тому початок поїздки може бути пропущений. Команди із сервера виконуються під час наступного обміну з трекером."
+        },
+        {
+          "title": "Заряд визначається приблизно",
+          "body": "Відсоток розраховується за напругою акумулятора. За USB-живлення схема цієї плати від’єднує вимірювальне коло від батареї, тому заряд може бути недоступний. Ознака зовнішнього живлення сама собою не підтверджує заряджання акумулятора."
+        },
+        {
+          "title": "Маршрут з’єднує виміряні точки",
+          "body": "Лінії не прив’язуються до доріг і не відновлюють пропущені ділянки шляху. За розривів понад 30 хвилин застосунок перериває лінію. Будівлі й поганий прийом супутників можуть спричиняти пропуски або неточні точки. Оновлення мапи читає сервер, а не запитує нове вимірювання."
+        },
+        {
+          "title": "Застосунок поки російською",
+          "body": "Сайт доступний українською, англійською та російською. Застосунок Android наразі має російський інтерфейс. Для встановлення потрібен Android 8 або новіший."
+        },
+        {
+          "title": "Власний сервер і зовнішні мапи",
+          "body": "Телеметрія й отримані SMS зберігаються на вибраному вами сервері. Постачальник мапи отримує відомості про області, які ви переглядаєте. Вхід через Google використовує сервіси Google, якщо його налаштовано. Застосунок не надсилає місцеположення телефона й не завантажує області мап для автономної роботи."
+        }
+      ]
     }
   }
 }

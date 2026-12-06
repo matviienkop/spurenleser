@@ -128,10 +128,10 @@ p { color: var(--muted); }
 .lightbox p { text-align: center; margin-top: .4rem; font-size: .88rem; }
 
 @media (min-width: 32.01rem) {
-    .features .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .features .cards, #tracker .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 68rem) {
+@media (max-width: 80rem) {
     .header-inner { flex-wrap: wrap; padding-block: .65rem; }
     .section-nav { order: 3; width: 100%; }
 }
