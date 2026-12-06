@@ -1,0 +1,527 @@
+{
+  "en": {
+    "title": "Spurtrak | Your own DIY GPS tracking solution",
+    "description": "Build your tracker, run your own server and follow its reported positions in the Android app.",
+    "nav": [
+      "Android app",
+      "Screenshots",
+      "System",
+      "Hardware",
+      "Get started",
+      "Documentation"
+    ],
+    "hero": {
+      "eyebrow": "Self-hosted GPS tracking",
+      "title": "Your own DIY GPS tracking solution",
+      "description": "Build your tracker, run your own server and follow its reported positions in the Android app. Spurtrak brings the board, firmware, backend and app together in one system you set up and maintain.",
+      "primary": "Set up Spurtrak",
+      "secondary": "See the Android app"
+    },
+    "features": {
+      "title": "What you can do in the Android app",
+      "items": [
+        {
+          "title": "Check the last position",
+          "body": "See the last reported point on the map, when it was recorded and the reported battery or power status."
+        },
+        {
+          "title": "Review a route",
+          "body": "Choose a day and move the time slider to inspect recorded points along the route."
+        },
+        {
+          "title": "Manage trackers",
+          "body": "Add a prepared tracker over Bluetooth, rename it and check which settings the device has confirmed."
+        },
+        {
+          "title": "Lock the app",
+          "body": "Require biometrics or the phone's screen-lock credential before reopening the app."
+        }
+      ]
+    },
+    "screenshots": {
+      "title": "Android screenshots",
+      "notice": "The Android emulator shows the Russian interface. The tracker name, battery state and route are synthetic.",
+      "items": [
+        {
+          "title": "Map and tracker status",
+          "alt": "Android map with the last position marked and the tracker status panel above it on the left"
+        },
+        {
+          "title": "Route history",
+          "alt": "Recorded route on a map with a date selector and time slider"
+        },
+        {
+          "title": "Device list",
+          "alt": "Device list with a compact tracker card and its reported status"
+        },
+        {
+          "title": "Tracker actions",
+          "alt": "Expanded tracker actions below the status panel on the map"
+        },
+        {
+          "title": "Rename a tracker",
+          "alt": "Dialog with a tracker name field and buttons to cancel or save"
+        },
+        {
+          "title": "History in landscape",
+          "alt": "Landscape route history with a top panel and navigation on the right"
+        }
+      ]
+    },
+    "system": {
+      "title": "How Spurtrak works",
+      "body": "The tracker keeps a local journal and uploads over cellular HTTPS. The app shows data the server has already received. A weak signal or a sleeping tracker can leave the last reported position out of date.",
+      "items": [
+        {
+          "title": "Tracker firmware",
+          "body": "ESP-IDF firmware for the ESP32 collects GNSS fixes, monitors power and queues records when the mobile network is unavailable."
+        },
+        {
+          "title": "Backend",
+          "body": "Run the Java and Spring Boot API with a MongoDB replica set. It stores device ownership, telemetry and command results, and serves signed firmware updates."
+        },
+        {
+          "title": "Android client",
+          "body": "Connect the app to your server, claim a prepared tracker over Bluetooth and view the data for devices you own."
+        }
+      ]
+    },
+    "hardware": {
+      "title": "Hardware and power",
+      "body": "The firmware targets the LILYGO T-SIM7000G board revision 20200415. These are target intervals for recording positions and attempting uploads. GPS acquisition and cellular operations can delay both.",
+      "tableHeaders": [
+        "Power and motion",
+        "Record",
+        "Upload"
+      ],
+      "rows": [
+        [
+          "External power",
+          "30 sec",
+          "2 min"
+        ],
+        [
+          "Battery at 50% or above, moving",
+          "30 sec",
+          "2 min"
+        ],
+        [
+          "Battery at 50% or above, stationary or motion unknown",
+          "5 min",
+          "5 min"
+        ],
+        [
+          "Battery below 50% or charge unknown on battery, or power source unknown",
+          "15 min",
+          "15 min"
+        ]
+      ],
+      "note": "When external power is detected, the intervals stay at 30 seconds and 2 minutes even if the battery charge is unavailable. The tracker determines motion from GPS fixes. During deep sleep, movement cannot wake the tracker because the firmware does not use an accelerometer. It checks for movement again when the timer wakes it."
+    },
+    "start": {
+      "title": "Set up your first tracker",
+      "items": [
+        {
+          "title": "Start the backend",
+          "body": "Run the Spring Boot API with a MongoDB replica set and give it an HTTPS address reachable by both Android and the tracker's mobile network."
+        },
+        {
+          "title": "Prepare the board",
+          "body": "Use the firmware guide to build and flash the image over USB. Provision the board with its own device credentials and use a SIM with compatible SMS and packet data service."
+        },
+        {
+          "title": "Connect the app",
+          "body": "Build and install the app on Android 8 or later. Set your server address, add the tracker over Bluetooth and verify the first position outdoors."
+        }
+      ],
+      "links": [
+        "Read the setup guide",
+        "Build the Android app"
+      ]
+    },
+    "docs": {
+      "title": "Documentation and repositories",
+      "note": "The linked guides are in English.",
+      "items": [
+        {
+          "title": "Project overview",
+          "body": "Getting started, architecture, hardware and troubleshooting."
+        },
+        {
+          "title": "Android app",
+          "body": "Build instructions, user guide and device setup."
+        },
+        {
+          "title": "Tracker firmware",
+          "body": "ESP-IDF setup, USB provisioning and power policy."
+        },
+        {
+          "title": "Backend",
+          "body": "API, MongoDB setup, deployment and recovery."
+        },
+        {
+          "title": "OTA publication",
+          "body": "Board compatibility, signing and firmware catalog publication."
+        }
+      ]
+    },
+    "footer": "Spurtrak is a prototype. Setup requires a supported board and a server you maintain. Each device has one owner, with no account sharing.",
+    "ui": {
+      "skip": "Skip to content",
+      "navigation": "Main navigation",
+      "language": "Language",
+      "close": "Close screenshot",
+      "enlarge": "Enlarge screenshot"
+    }
+  },
+  "ru": {
+    "title": "Spurtrak | Ваша GPS-система своими руками",
+    "description": "Соберите трекер, запустите собственный сервер и просматривайте координаты в приложении Android.",
+    "nav": [
+      "Приложение",
+      "Скриншоты",
+      "Устройство системы",
+      "Плата и питание",
+      "Установка",
+      "Документация"
+    ],
+    "hero": {
+      "eyebrow": "GPS-трекинг на своём сервере",
+      "title": "Ваша GPS-система своими руками",
+      "description": "Соберите трекер, запустите собственный сервер и просматривайте координаты в приложении Android. Spurtrak объединяет плату, прошивку, сервер и приложение в систему, которую вы настраиваете и обслуживаете сами.",
+      "primary": "Настроить Spurtrak",
+      "secondary": "Посмотреть приложение"
+    },
+    "features": {
+      "title": "Что можно сделать в приложении Android",
+      "items": [
+        {
+          "title": "Посмотреть последние координаты",
+          "body": "На карте видна последняя полученная точка. Рядом указаны время записи, заряд или источник питания по данным трекера."
+        },
+        {
+          "title": "Просмотреть маршрут",
+          "body": "Выберите день и перемещайте ползунок времени, чтобы посмотреть записанные точки на маршруте."
+        },
+        {
+          "title": "Управлять трекерами",
+          "body": "Добавьте подготовленный трекер по Bluetooth, переименуйте его и проверьте, какие настройки он подтвердил."
+        },
+        {
+          "title": "Защитить доступ к приложению",
+          "body": "Можно включить блокировку приложения и открывать его по биометрии или с помощью кода разблокировки телефона."
+        }
+      ]
+    },
+    "screenshots": {
+      "title": "Скриншоты приложения Android",
+      "notice": "Снимки сделаны в эмуляторе Android с русским интерфейсом. Название трекера, уровень заряда и маршрут вымышлены.",
+      "items": [
+        {
+          "title": "Карта и состояние трекера",
+          "alt": "Карта Android с отметкой последних координат и панелью состояния трекера над картой слева"
+        },
+        {
+          "title": "История маршрута",
+          "alt": "Маршрут на карте, выбор даты и ползунок времени"
+        },
+        {
+          "title": "Список устройств",
+          "alt": "Список устройств с компактной карточкой трекера и его состоянием"
+        },
+        {
+          "title": "Действия с трекером",
+          "alt": "Развёрнутое меню действий под панелью состояния трекера на карте"
+        },
+        {
+          "title": "Переименование трекера",
+          "alt": "Диалог с полем имени трекера и кнопками отмены и сохранения"
+        },
+        {
+          "title": "История в альбомной ориентации",
+          "alt": "История маршрута в альбомной ориентации с панелью сверху и навигацией справа"
+        }
+      ]
+    },
+    "system": {
+      "title": "Как работает Spurtrak",
+      "body": "Трекер ведёт локальный журнал и отправляет записи по HTTPS через мобильную сеть. Приложение показывает данные, которые уже получил сервер. При слабом сигнале или во время сна трекера координаты могут устареть.",
+      "items": [
+        {
+          "title": "Прошивка трекера",
+          "body": "Прошивка на ESP-IDF для ESP32 получает координаты GNSS, следит за питанием и сохраняет записи до восстановления связи."
+        },
+        {
+          "title": "Сервер",
+          "body": "API на Java и Spring Boot работает с набором реплик MongoDB. Он хранит сведения о владельцах, телеметрию и результаты команд, а также выдаёт подписанные обновления прошивки."
+        },
+        {
+          "title": "Клиент Android",
+          "body": "Подключите приложение к своему серверу, привяжите подготовленный трекер по Bluetooth и просматривайте данные своих устройств."
+        }
+      ]
+    },
+    "hardware": {
+      "title": "Плата и питание",
+      "body": "Прошивка рассчитана на плату LILYGO T-SIM7000G ревизии 20200415. В таблице указаны целевые интервалы записи координат и попыток отправки. Поиск спутников и работа мобильной сети могут увеличить эти интервалы.",
+      "tableHeaders": [
+        "Питание и движение",
+        "Запись",
+        "Отправка"
+      ],
+      "rows": [
+        [
+          "Внешнее питание",
+          "30 с",
+          "2 мин"
+        ],
+        [
+          "Заряд от 50%, трекер движется",
+          "30 с",
+          "2 мин"
+        ],
+        [
+          "Заряд от 50%, трекер на стоянке или движение не определено",
+          "5 мин",
+          "5 мин"
+        ],
+        [
+          "Питание от батареи с зарядом ниже 50% или неизвестным зарядом либо неизвестный источник питания",
+          "15 мин",
+          "15 мин"
+        ]
+      ],
+      "note": "При внешнем питании интервалы остаются 30 секунд и 2 минуты, даже если заряд определить не удалось. Трекер определяет движение по координатам GPS. Прошивка не использует акселерометр, поэтому во время глубокого сна движение не разбудит трекер. Он проверит движение при следующем пробуждении по таймеру."
+    },
+    "start": {
+      "title": "Настройка первого трекера",
+      "items": [
+        {
+          "title": "Запустите сервер",
+          "body": "Запустите API Spring Boot с набором реплик MongoDB. Укажите адрес HTTPS, доступный телефону и трекеру через мобильную сеть."
+        },
+        {
+          "title": "Подготовьте плату",
+          "body": "Соберите прошивку и установите её через USB по инструкции. Привяжите к плате её собственные учётные данные. Для SIM-карты нужны SMS и совместимая мобильная передача данных."
+        },
+        {
+          "title": "Подключите приложение",
+          "body": "Соберите и установите приложение на Android 8 или новее. Укажите адрес сервера, добавьте трекер по Bluetooth и проверьте первую отправку координат на улице."
+        }
+      ],
+      "links": [
+        "Открыть руководство по настройке",
+        "Собрать приложение Android"
+      ]
+    },
+    "docs": {
+      "title": "Документация и репозитории",
+      "note": "Руководства по ссылкам написаны на английском.",
+      "items": [
+        {
+          "title": "Обзор проекта",
+          "body": "Установка, устройство системы, оборудование и устранение неполадок."
+        },
+        {
+          "title": "Приложение Android",
+          "body": "Сборка, руководство пользователя и подключение трекера."
+        },
+        {
+          "title": "Прошивка трекера",
+          "body": "Настройка ESP-IDF, подготовка платы через USB и режимы питания."
+        },
+        {
+          "title": "Сервер",
+          "body": "API, настройка MongoDB, развёртывание и восстановление."
+        },
+        {
+          "title": "Публикация OTA-обновлений",
+          "body": "Совместимость плат, подпись и публикация прошивок в каталоге."
+        }
+      ]
+    },
+    "footer": "Spurtrak пока находится на стадии прототипа. Для установки нужны поддерживаемая плата и собственный сервер. У каждого трекера может быть только один владелец, общего доступа нет.",
+    "ui": {
+      "skip": "Перейти к содержанию",
+      "navigation": "Основная навигация",
+      "language": "Язык",
+      "close": "Закрыть скриншот",
+      "enlarge": "Увеличить скриншот"
+    }
+  },
+  "uk": {
+    "title": "Spurtrak | Ваша GPS-система власноруч",
+    "description": "Зберіть трекер, запустіть власний сервер і переглядайте координати в застосунку Android.",
+    "nav": [
+      "Застосунок",
+      "Знімки екрана",
+      "Будова системи",
+      "Плата й живлення",
+      "Налаштування",
+      "Документація"
+    ],
+    "hero": {
+      "eyebrow": "GPS-трекінг на власному сервері",
+      "title": "Ваша GPS-система власноруч",
+      "description": "Зберіть трекер, запустіть власний сервер і переглядайте координати в застосунку Android. Spurtrak поєднує плату, прошивку, сервер і застосунок у систему, яку ви налаштовуєте й обслуговуєте самі.",
+      "primary": "Налаштувати Spurtrak",
+      "secondary": "Переглянути застосунок"
+    },
+    "features": {
+      "title": "Що можна зробити в застосунку Android",
+      "items": [
+        {
+          "title": "Переглянути останні координати",
+          "body": "На мапі видно останню отриману точку. Поруч показано час запису, заряд або джерело живлення за даними трекера."
+        },
+        {
+          "title": "Переглянути маршрут",
+          "body": "Оберіть день і пересувайте повзунок часу, щоб переглянути записані точки маршруту."
+        },
+        {
+          "title": "Керувати трекерами",
+          "body": "Додайте підготовлений трекер через Bluetooth, перейменуйте його й перевірте, які налаштування він підтвердив."
+        },
+        {
+          "title": "Захистити доступ до застосунку",
+          "body": "Увімкніть блокування застосунку, щоб відкривати його за допомогою біометрії або коду розблокування телефона."
+        }
+      ]
+    },
+    "screenshots": {
+      "title": "Знімки екрана застосунку Android",
+      "notice": "Знімки зроблено в емуляторі Android із російськомовним інтерфейсом. Назва трекера, рівень заряду й маршрут вигадані.",
+      "items": [
+        {
+          "title": "Мапа і стан трекера",
+          "alt": "Мапа Android із позначкою останніх координат і панеллю стану трекера над мапою ліворуч"
+        },
+        {
+          "title": "Історія маршруту",
+          "alt": "Маршрут на мапі, вибір дати й повзунок часу"
+        },
+        {
+          "title": "Список пристроїв",
+          "alt": "Список пристроїв із компактною карткою трекера та його станом"
+        },
+        {
+          "title": "Дії з трекером",
+          "alt": "Розгорнуте меню дій під панеллю стану трекера на мапі"
+        },
+        {
+          "title": "Перейменування трекера",
+          "alt": "Діалог із полем назви трекера й кнопками скасування та збереження"
+        },
+        {
+          "title": "Історія в альбомній орієнтації",
+          "alt": "Історія маршруту в альбомній орієнтації з панеллю вгорі й навігацією праворуч"
+        }
+      ]
+    },
+    "system": {
+      "title": "Як працює Spurtrak",
+      "body": "Трекер веде локальний журнал і надсилає записи через HTTPS мобільною мережею. Застосунок показує дані, які вже отримав сервер. Якщо сигнал слабкий або трекер спить, координати можуть застаріти.",
+      "items": [
+        {
+          "title": "Прошивка трекера",
+          "body": "Прошивка на ESP-IDF для ESP32 отримує координати GNSS, стежить за живленням і зберігає записи до відновлення зв'язку."
+        },
+        {
+          "title": "Сервер",
+          "body": "API на Java і Spring Boot працює з набором реплік MongoDB. Він зберігає відомості про власників, телеметрію й результати команд, а також надає підписані оновлення прошивки."
+        },
+        {
+          "title": "Клієнт Android",
+          "body": "Під'єднайте застосунок до свого сервера, прив'яжіть підготовлений трекер через Bluetooth і переглядайте дані своїх пристроїв."
+        }
+      ]
+    },
+    "hardware": {
+      "title": "Плата й живлення",
+      "body": "Прошивка призначена для плати LILYGO T-SIM7000G ревізії 20200415. У таблиці наведено цільові інтервали запису координат і спроб надсилання. Пошук супутників і робота мобільної мережі можуть збільшити ці інтервали.",
+      "tableHeaders": [
+        "Живлення й рух",
+        "Запис",
+        "Надсилання"
+      ],
+      "rows": [
+        [
+          "Зовнішнє живлення",
+          "30 с",
+          "2 хв"
+        ],
+        [
+          "Заряд від 50%, трекер рухається",
+          "30 с",
+          "2 хв"
+        ],
+        [
+          "Заряд від 50%, трекер стоїть або рух не визначено",
+          "5 хв",
+          "5 хв"
+        ],
+        [
+          "Живлення від батареї із зарядом нижче за 50% чи невідомим зарядом або невідоме джерело живлення",
+          "15 хв",
+          "15 хв"
+        ]
+      ],
+      "note": "За зовнішнього живлення інтервали залишаються 30 секунд і 2 хвилини, навіть якщо заряд визначити не вдалося. Трекер визначає рух за GPS-координатами. Прошивка не використовує акселерометр, тому під час глибокого сну рух не розбудить трекер. Він перевірить рух після наступного пробудження за таймером."
+    },
+    "start": {
+      "title": "Як налаштувати перший трекер",
+      "items": [
+        {
+          "title": "Запустіть сервер",
+          "body": "Запустіть API Spring Boot із набором реплік MongoDB. Укажіть адресу HTTPS, доступну телефону й трекеру через мобільну мережу."
+        },
+        {
+          "title": "Підготуйте плату",
+          "body": "Зберіть прошивку й установіть її через USB за інструкцією. Призначте платі її власні облікові дані. SIM-картка має підтримувати SMS і сумісну мобільну передачу даних."
+        },
+        {
+          "title": "Під'єднайте застосунок",
+          "body": "Зберіть і встановіть застосунок на Android 8 або новішу версію. Укажіть адресу сервера, додайте трекер через Bluetooth і перевірте перше надсилання координат надворі."
+        }
+      ],
+      "links": [
+        "Відкрити посібник із налаштування",
+        "Зібрати застосунок Android"
+      ]
+    },
+    "docs": {
+      "title": "Документація та репозиторії",
+      "note": "Посібники за посиланнями написані англійською.",
+      "items": [
+        {
+          "title": "Огляд проєкту",
+          "body": "Встановлення, будова системи, обладнання й усунення несправностей."
+        },
+        {
+          "title": "Застосунок Android",
+          "body": "Збирання, посібник користувача й підключення трекера."
+        },
+        {
+          "title": "Прошивка трекера",
+          "body": "Налаштування ESP-IDF, підготовка плати через USB і режими живлення."
+        },
+        {
+          "title": "Сервер",
+          "body": "API, налаштування MongoDB, розгортання й відновлення."
+        },
+        {
+          "title": "Публікація OTA-оновлень",
+          "body": "Сумісність плат, підписування й публікація прошивок у каталозі."
+        }
+      ]
+    },
+    "footer": "Spurtrak ще на стадії прототипу. Для встановлення потрібні підтримувана плата й власний сервер. У кожного трекера може бути лише один власник, спільного доступу немає.",
+    "ui": {
+      "skip": "Перейти до вмісту",
+      "navigation": "Головна навігація",
+      "language": "Мова",
+      "close": "Закрити знімок",
+      "enlarge": "Збільшити знімок"
+    }
+  }
+}

@@ -34,3 +34,5 @@ secrets/
 *.log
 
 **/target/
+
+/website/public/

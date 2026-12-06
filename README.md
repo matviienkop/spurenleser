@@ -1,5 +1,7 @@
 # Spurtrak
 
+[Project website](https://matviienkop.github.io/spurtrak/) · [Русский](https://matviienkop.github.io/spurtrak/ru/) · [Українська](https://matviienkop.github.io/spurtrak/uk/)
+
 Spurtrak is a self-hosted GPS tracking system. A LILYGO tracker records its
 position and sends events over cellular HTTPS. The Android app shows the latest
 reported location and route history, commissions trackers over Bluetooth, and
@@ -10,6 +12,7 @@ confirmed device settings.
 
 | Guide | What it covers |
 | --- | --- |
+| [Website maintenance](website/README.md) | Build, preview and publish the English, Russian and Ukrainian project pages |
 | [Getting started](docs/getting-started.md) | Set up the backend, provision a tracker, connect Android and verify the first upload |
 | [Architecture](docs/architecture.md) | Component boundaries, ownership, telemetry, commands and configuration |
 | [Hardware](docs/hardware.md) | Supported board, pin assignments, storage, battery sensing and tracking schedule |

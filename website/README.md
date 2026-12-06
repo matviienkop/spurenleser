@@ -1,0 +1,53 @@
+# Spurtrak website
+
+The static website has pages in English, Russian and Ukrainian. GitHub Pages
+serves English at the project URL and the translations at `ru/` and `uk/`.
+
+- [English](https://matviienkop.github.io/spurtrak/)
+- [Russian](https://matviienkop.github.io/spurtrak/ru/)
+- [Ukrainian](https://matviienkop.github.io/spurtrak/uk/)
+
+## Build and preview
+
+Run from the root of the documentation repository with Python 3.10 or newer.
+
+```sh
+python3 website/build.py
+python3 website/check.py
+python3 -m http.server 4173 --bind 127.0.0.1 --directory website/public
+```
+
+Open [the local preview](http://127.0.0.1:4173/) and check all three languages.
+Use images supplied with the website. Keep device identifiers, coordinates,
+SMS contents and screenshots from personal devices out of published files.
+The site uses no analytics or tracking scripts.
+
+## Publish
+
+Review the preview and the source changes before publishing. The deployment
+branch contains the generated files alone. The website check workflow builds
+and validates source branch changes. It has read access and leaves deployment
+to an explicit publisher run.
+
+```sh
+python3 website/publish.py --publish
+```
+
+The publisher builds and checks the current source, verifies that `origin`
+uses SSH for `matviienkop/spurtrak`, then creates or fast-forwards `gh-pages`.
+It skips the push when the generated files already match the branch. Use a GitHub account authorized to push and a commit email
+verified on that account. The publishing branch does not require merging the
+website source into the default branch.
+
+For the first deployment, push the generated branch, then configure the
+repository's Pages publishing source once. Run this command with an
+authenticated GitHub CLI account that can administer Pages.
+
+```sh
+gh api -X POST repos/matviienkop/spurtrak/pages \
+  -f 'build_type=legacy' -f 'source[branch]=gh-pages' -f 'source[path]=/'
+```
+
+For later releases, rerun the publisher. Check the Pages build status in
+GitHub and open all three public URLs after deployment.
+[GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
