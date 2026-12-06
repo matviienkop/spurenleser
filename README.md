@@ -1,5 +1,7 @@
 # Spurtrak
 
+[Project board](https://github.com/users/matviienkop/projects/2)
+
 Spurtrak is a GPS tracking system with an Android app, an ESP32 tracker and a self-hosted backend. This repository contains shared documentation and links to the component repositories.
 
 The hardware target is the LILYGO T-SIM7000G, PCB 20200415, with ESP32-WROVER-E and SIM7000G.
