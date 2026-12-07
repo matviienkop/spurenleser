@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and publish the static Spurtrak website."""
+"""Build and publish the static Spurenleser website."""
 
 import argparse
 import os
@@ -12,7 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 WEBSITE = ROOT / "website"
 PUBLIC = WEBSITE / "public"
-ORIGIN = "git@github.com:matviienkop/spurtrak.git"
+ORIGIN = "git@github.com:matviienkop/spurenleser.git"
 PAGES_REF = "refs/heads/gh-pages"
 
 
@@ -38,7 +38,7 @@ def publish():
     elif remote.returncode != 2:
         raise SystemExit(remote.stderr.strip() or "Cannot read the Pages branch from origin.")
 
-    with tempfile.TemporaryDirectory(prefix="spurtrak-pages-") as directory:
+    with tempfile.TemporaryDirectory(prefix="spurenleser-pages-") as directory:
         env = os.environ | {
             "GIT_DIR": git_dir,
             "GIT_WORK_TREE": str(PUBLIC),
@@ -56,7 +56,7 @@ def publish():
         parent_args = ["-p", parent]
 
     commit = git(
-        "commit-tree", tree, *parent_args, "-m", "Publish Spurtrak website",
+        "commit-tree", tree, *parent_args, "-m", "Publish Spurenleser website",
         capture=True,
     ).stdout.strip()
     git("push", "--no-follow-tags", "origin", f"{commit}:{PAGES_REF}")

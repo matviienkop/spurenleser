@@ -1,11 +1,11 @@
-# Spurtrak website
+# Spurenleser website
 
 The static website has pages in English, Russian and Ukrainian. GitHub Pages
 serves English at the project URL and the translations at `ru/` and `uk/`.
 
-- [English](https://matviienkop.github.io/spurtrak/)
-- [Russian](https://matviienkop.github.io/spurtrak/ru/)
-- [Ukrainian](https://matviienkop.github.io/spurtrak/uk/)
+- [English](https://matviienkop.github.io/spurenleser/)
+- [Russian](https://matviienkop.github.io/spurenleser/ru/)
+- [Ukrainian](https://matviienkop.github.io/spurenleser/uk/)
 
 ## Build and preview
 
@@ -34,7 +34,7 @@ python3 website/publish.py --publish
 ```
 
 The publisher builds and checks the current source, verifies that `origin`
-uses SSH for `matviienkop/spurtrak`, then creates or fast-forwards `gh-pages`.
+uses SSH for `matviienkop/spurenleser`, then creates or fast-forwards `gh-pages`.
 It skips the push when the generated files already match the branch. Use a GitHub account authorized to push and a commit email
 verified on that account. The publishing branch does not require merging the
 website source into the default branch.
@@ -44,7 +44,7 @@ repository's Pages publishing source once. Run this command with an
 authenticated GitHub CLI account that can administer Pages.
 
 ```sh
-gh api -X POST repos/matviienkop/spurtrak/pages \
+gh api -X POST repos/matviienkop/spurenleser/pages \
   -f 'build_type=legacy' -f 'source[branch]=gh-pages' -f 'source[path]=/'
 ```
 

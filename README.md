@@ -1,8 +1,8 @@
-# Spurtrak
+# Spurenleser
 
-[Project website](https://matviienkop.github.io/spurtrak/) · [Русский](https://matviienkop.github.io/spurtrak/ru/) · [Українська](https://matviienkop.github.io/spurtrak/uk/)
+[Project website](https://matviienkop.github.io/spurenleser/) · [Русский](https://matviienkop.github.io/spurenleser/ru/) · [Українська](https://matviienkop.github.io/spurenleser/uk/)
 
-Spurtrak is a self-hosted GPS tracking system. A LILYGO tracker records its
+Spurenleser is a self-hosted GPS tracking system. A LILYGO tracker records its
 position and sends events over cellular HTTPS. The Android app shows the latest
 reported location and route history, commissions trackers over Bluetooth, and
 manages settings. The backend stores accounts, telemetry, received SMS and
@@ -23,9 +23,9 @@ confirmed device settings.
 
 | Repository | Purpose |
 | --- | --- |
-| [Android client](https://github.com/matviienkop/spurtrak-android-client) | App build, user guide, account access, maps and Bluetooth onboarding |
-| [Backend](https://github.com/matviienkop/spurtrak-backend) | Spring Boot API, MongoDB, deployment and firmware publication |
-| [Tracker firmware](https://github.com/matviienkop/spurtrak-firmware) | ESP-IDF firmware for PCB 20200415, USB provisioning, commands and signed OTA |
+| [Android client](https://github.com/matviienkop/spurenleser-android-client) | App build, user guide, account access, maps and Bluetooth onboarding |
+| [Backend](https://github.com/matviienkop/spurenleser-backend) | Spring Boot API, MongoDB, deployment and firmware publication |
+| [Tracker firmware](https://github.com/matviienkop/spurenleser-firmware) | ESP-IDF firmware for PCB 20200415, USB provisioning, commands and signed OTA |
 | [Project board](https://github.com/users/matviienkop/projects/2) | Issues and work across the repositories |
 
 This repository contains the shared guides. The original board-diagnostics

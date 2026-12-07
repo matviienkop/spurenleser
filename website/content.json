@@ -1,6 +1,6 @@
 {
   "en": {
-    "title": "Spurtrak | Your own DIY GPS tracking solution",
+    "title": "Spurenleser | Your own DIY GPS tracking solution",
     "description": "Build your tracker, run your own server and follow its reported positions in the Android app.",
     "nav": [
       "Android app",
@@ -15,8 +15,8 @@
     "hero": {
       "eyebrow": "Self-hosted GPS tracking",
       "title": "Your own DIY GPS tracking solution",
-      "description": "Build your tracker, run your own server and follow its reported positions in the Android app. Spurtrak brings the board, firmware, backend and app together in one system you set up and maintain.",
-      "primary": "Set up Spurtrak",
+      "description": "Build your tracker, run your own server and follow its reported positions in the Android app. Spurenleser brings the board, firmware, backend and app together in one system you set up and maintain.",
+      "primary": "Set up Spurenleser",
       "secondary": "See the Android app"
     },
     "features": {
@@ -79,7 +79,7 @@
       ]
     },
     "system": {
-      "title": "How Spurtrak works",
+      "title": "How Spurenleser works",
       "body": "The tracker keeps a local journal and uploads over cellular HTTPS. The app shows data the server has already received. A weak signal or a sleeping tracker can leave the last reported position out of date.",
       "items": [
         {
@@ -175,7 +175,7 @@
         }
       ]
     },
-    "footer": "Spurtrak is a prototype. Setup requires a supported board and a server you maintain. Each device has one owner, with no account sharing.",
+    "footer": "Spurenleser is a prototype. Setup requires a supported board and a server you maintain. Each device has one owner, with no account sharing.",
     "ui": {
       "skip": "Skip to content",
       "navigation": "Main navigation",
@@ -208,8 +208,8 @@
       "title": "Before you build",
       "items": [
         {
-          "title": "GSM/2G service is required",
-          "body": "The current firmware uses GSM/2G for SMS and mobile data. It does not use the modem’s LTE-M or NB-IoT capabilities. Check local 2G coverage and SIM support. Mobile data and SMS may incur carrier charges."
+          "title": "LTE data with GSM/2G for SMS",
+          "body": "Firmware prefers LTE-M or NB-IoT for server data and updates, with GSM fallback. Between exchanges it returns to GSM/2G for SMS. Check local coverage and SIM support for both services. Mobile data and SMS may incur carrier charges."
         },
         {
           "title": "Commands can wait for wake-up",
@@ -235,7 +235,7 @@
     }
   },
   "ru": {
-    "title": "Spurtrak | Ваша GPS-система своими руками",
+    "title": "Spurenleser | Ваша GPS-система своими руками",
     "description": "Соберите трекер, запустите собственный сервер и просматривайте координаты в приложении Android.",
     "nav": [
       "Приложение",
@@ -250,8 +250,8 @@
     "hero": {
       "eyebrow": "GPS-трекинг на своём сервере",
       "title": "Ваша GPS-система своими руками",
-      "description": "Соберите трекер, запустите собственный сервер и просматривайте координаты в приложении Android. Spurtrak объединяет плату, прошивку, сервер и приложение в систему, которую вы настраиваете и обслуживаете сами.",
-      "primary": "Настроить Spurtrak",
+      "description": "Соберите трекер, запустите собственный сервер и просматривайте координаты в приложении Android. Spurenleser объединяет плату, прошивку, сервер и приложение в систему, которую вы настраиваете и обслуживаете сами.",
+      "primary": "Настроить Spurenleser",
       "secondary": "Посмотреть приложение"
     },
     "features": {
@@ -314,7 +314,7 @@
       ]
     },
     "system": {
-      "title": "Как работает Spurtrak",
+      "title": "Как работает Spurenleser",
       "body": "Трекер ведёт локальный журнал и отправляет записи по HTTPS через мобильную сеть. Приложение показывает данные, которые уже получил сервер. При слабом сигнале или во время сна трекера координаты могут устареть.",
       "items": [
         {
@@ -410,7 +410,7 @@
         }
       ]
     },
-    "footer": "Spurtrak пока находится на стадии прототипа. Для установки нужны поддерживаемая плата и собственный сервер. У каждого трекера может быть только один владелец, общего доступа нет.",
+    "footer": "Spurenleser пока находится на стадии прототипа. Для установки нужны поддерживаемая плата и собственный сервер. У каждого трекера может быть только один владелец, общего доступа нет.",
     "ui": {
       "skip": "Перейти к содержанию",
       "navigation": "Основная навигация",
@@ -443,8 +443,8 @@
       "title": "Что учесть перед сборкой",
       "items": [
         {
-          "title": "Нужна сеть GSM/2G",
-          "body": "Текущая прошивка использует GSM/2G для SMS и передачи данных. Возможности LTE-M и NB-IoT модема пока не используются. Проверьте покрытие 2G и поддержку вашей SIM-картой. Оператор может взимать плату за интернет и SMS."
+          "title": "LTE для данных, GSM/2G для SMS",
+          "body": "Прошивка предпочитает LTE-M или NB-IoT для обмена с сервером и обновлений, с резервной передачей через GSM. Между обменами модем возвращается в GSM/2G для SMS. Проверьте покрытие и поддержку обеих услуг вашей SIM-картой. Оператор может взимать плату за интернет и SMS."
         },
         {
           "title": "Команды могут ждать пробуждения",
@@ -470,7 +470,7 @@
     }
   },
   "uk": {
-    "title": "Spurtrak | Ваша GPS-система власноруч",
+    "title": "Spurenleser | Ваша GPS-система власноруч",
     "description": "Зберіть трекер, запустіть власний сервер і переглядайте координати в застосунку Android.",
     "nav": [
       "Застосунок",
@@ -485,8 +485,8 @@
     "hero": {
       "eyebrow": "GPS-трекінг на власному сервері",
       "title": "Ваша GPS-система власноруч",
-      "description": "Зберіть трекер, запустіть власний сервер і переглядайте координати в застосунку Android. Spurtrak поєднує плату, прошивку, сервер і застосунок у систему, яку ви налаштовуєте й обслуговуєте самі.",
-      "primary": "Налаштувати Spurtrak",
+      "description": "Зберіть трекер, запустіть власний сервер і переглядайте координати в застосунку Android. Spurenleser поєднує плату, прошивку, сервер і застосунок у систему, яку ви налаштовуєте й обслуговуєте самі.",
+      "primary": "Налаштувати Spurenleser",
       "secondary": "Переглянути застосунок"
     },
     "features": {
@@ -549,7 +549,7 @@
       ]
     },
     "system": {
-      "title": "Як працює Spurtrak",
+      "title": "Як працює Spurenleser",
       "body": "Трекер веде локальний журнал і надсилає записи через HTTPS мобільною мережею. Застосунок показує дані, які вже отримав сервер. Якщо сигнал слабкий або трекер спить, координати можуть застаріти.",
       "items": [
         {
@@ -645,7 +645,7 @@
         }
       ]
     },
-    "footer": "Spurtrak ще на стадії прототипу. Для встановлення потрібні підтримувана плата й власний сервер. У кожного трекера може бути лише один власник, спільного доступу немає.",
+    "footer": "Spurenleser ще на стадії прототипу. Для встановлення потрібні підтримувана плата й власний сервер. У кожного трекера може бути лише один власник, спільного доступу немає.",
     "ui": {
       "skip": "Перейти до вмісту",
       "navigation": "Головна навігація",
@@ -678,8 +678,8 @@
       "title": "Що врахувати перед збиранням",
       "items": [
         {
-          "title": "Потрібна мережа GSM/2G",
-          "body": "Поточна прошивка використовує GSM/2G для SMS і передачі даних. Можливості LTE-M та NB-IoT модема поки не використовуються. Перевірте покриття 2G і підтримку вашою SIM-карткою. Оператор може стягувати плату за інтернет і SMS."
+          "title": "LTE для даних, GSM/2G для SMS",
+          "body": "Прошивка надає перевагу LTE-M або NB-IoT для обміну із сервером та оновлень, із резервною передачею через GSM. Між обмінами модем повертається до GSM/2G для SMS. Перевірте покриття та підтримку обох послуг вашою SIM-карткою. Оператор може стягувати плату за інтернет і SMS."
         },
         {
           "title": "Команди можуть чекати пробудження",

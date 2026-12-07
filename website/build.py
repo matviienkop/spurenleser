@@ -1,4 +1,4 @@
-"""Generate the three static Spurtrak project pages."""
+"""Generate the three static Spurenleser project pages."""
 from html import escape
 import json
 from pathlib import Path
@@ -8,9 +8,9 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / "public"
-SITE = "https://matviienkop.github.io/spurtrak/"
+SITE = "https://matviienkop.github.io/spurenleser/"
 GITHUB = "https://github.com/matviienkop/"
-BRANCH = "codex/docs-and-current-features-20261206"
+BRANCH = "codex/spurenleser-rename-20261207"
 LANGUAGES = {"en": "English", "ru": "Русский", "uk": "Українська"}
 SECTIONS = ("features", "tracker", "screenshots", "system", "hardware", "limits", "start", "docs")
 SHOTS = ("map-portrait", "history-portrait", "devices-portrait", "tracker-actions",
@@ -22,15 +22,15 @@ def repo_file(repo, path):
 
 
 DOC_LINKS = (
-    repo_file("spurtrak", "README.md"),
-    repo_file("spurtrak-android-client", "README.md"),
-    repo_file("spurtrak-firmware", "README.md"),
-    repo_file("spurtrak-backend", "README.md"),
-    repo_file("spurtrak-backend", "firmware/README.md"),
+    repo_file("spurenleser", "README.md"),
+    repo_file("spurenleser-android-client", "README.md"),
+    repo_file("spurenleser-firmware", "README.md"),
+    repo_file("spurenleser-backend", "README.md"),
+    repo_file("spurenleser-backend", "firmware/README.md"),
 )
 START_LINKS = (
-    repo_file("spurtrak", "docs/getting-started.md"),
-    repo_file("spurtrak-android-client", "docs/building.md"),
+    repo_file("spurenleser", "docs/getting-started.md"),
+    repo_file("spurenleser-android-client", "docs/building.md"),
 )
 
 
@@ -138,7 +138,7 @@ def render(lang, t):
   <a class="skip" href="#main">{escape(ui["skip"])}</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{prefix}{lang_path(lang)}"><img src="{prefix}favicon.svg" width="32" height="32" alt="">Spurtrak</a>
+      <a class="brand" href="{prefix}{lang_path(lang)}"><img src="{prefix}favicon.svg" width="32" height="32" alt="">Spurenleser</a>
       <nav class="section-nav" aria-label="{escape(ui["navigation"])}">{nav_links}</nav>
       <nav class="languages" aria-label="{escape(ui["language"])}">{"".join(language_links)}</nav>
     </div>
@@ -206,7 +206,7 @@ def render(lang, t):
   <footer>
     <div class="wrap footer-inner">
       <p>{escape(t["footer"])}</p>
-      <a href="{GITHUB}spurtrak/tree/{BRANCH}">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="{GITHUB}spurenleser/tree/{BRANCH}">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
   <dialog class="lightbox" aria-label="{escape(ui["enlarge"])}">

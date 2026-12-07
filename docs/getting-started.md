@@ -11,7 +11,7 @@ Follow the backend's development or deployment guide to run the API with a
 MongoDB replica set. For an actual tracker use an HTTPS address that both the
 phone and the SIM's mobile network can reach. Check that the backend's
 `/readyz` endpoint succeeds. The app can sign in with email and password.
-Google sign-in requires separate OAuth configuration. [Backend repository](https://github.com/matviienkop/spurtrak-backend#readme)
+Google sign-in requires separate OAuth configuration. [Backend repository](https://github.com/matviienkop/spurenleser-backend#readme)
 
 ## Prepare the tracker
 
@@ -21,7 +21,7 @@ the backend's `tracker-admin` command and the firmware NVS preparation tool.
 The private JSON and generated NVS image identify that board. Store them
 outside the checkouts. On an existing tracker, follow the firmware guide
 for its current release before writing flash so the upgrade preserves its
-credentials, settings and journal. [Firmware repository](https://github.com/matviienkop/spurtrak-firmware#readme)
+credentials, settings and journal. [Firmware repository](https://github.com/matviienkop/spurenleser-firmware#readme)
 
 ## Connect Android
 
@@ -33,7 +33,7 @@ credentials, settings and journal. [Firmware repository](https://github.com/matv
    Enter or confirm the tracker SIM number and configure the carrier APN and
    roaming setting.
 4. Wait for the app to read back settings and confirm the device claim with
-   the backend. [Android user guide](https://github.com/matviienkop/spurtrak-android-client#readme)
+   the backend. [Android user guide](https://github.com/matviienkop/spurenleser-android-client#readme)
 
 ## Verify the first report
 
