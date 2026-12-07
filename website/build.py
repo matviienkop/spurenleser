@@ -1,0 +1,249 @@
+"""Generate the three static Spurenleser project pages."""
+from html import escape
+import json
+from pathlib import Path
+import shutil
+import struct
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parent
+PUBLIC = ROOT / "public"
+SITE = "https://matviienkop.github.io/spurenleser/"
+GITHUB = "https://github.com/matviienkop/"
+BRANCH = "codex/spurenleser-rename-20261207"
+LANGUAGES = {"en": "English", "ru": "Русский", "uk": "Українська"}
+SECTIONS = ("features", "tracker", "screenshots", "system", "hardware", "limits", "start", "docs")
+SHOTS = ("map-portrait", "history-portrait", "devices-portrait", "tracker-actions",
+         "rename-tracker", "history-landscape")
+
+
+def repo_file(repo, path):
+    return f"{GITHUB}{repo}/blob/{BRANCH}/{path}"
+
+
+DOC_LINKS = (
+    repo_file("spurenleser", "README.md"),
+    repo_file("spurenleser-android-client", "README.md"),
+    repo_file("spurenleser-firmware", "README.md"),
+    repo_file("spurenleser-backend", "README.md"),
+    repo_file("spurenleser-backend", "firmware/README.md"),
+)
+START_LINKS = (
+    repo_file("spurenleser", "docs/getting-started.md"),
+    repo_file("spurenleser-android-client", "docs/building.md"),
+)
+
+
+def lang_path(lang):
+    return "" if lang == "en" else f"{lang}/"
+
+
+def shot(key, caption, prefix, ui, *, hero=False):
+    file = f"assets/{key}.png"
+    with (ROOT / file).open("rb") as image:
+        header = image.read(24)
+    if header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
+        raise ValueError(f"{file} is missing a PNG header")
+    width, height = struct.unpack(">II", header[16:24])
+    label = escape(f'{ui["enlarge"]} · {caption["title"]}')
+    load = ' fetchpriority="high"' if hero else ' loading="lazy" decoding="async"'
+    wide = " shot-wide" if width > height else ""
+    return f'''<figure class="shot{wide}">
+      <a class="shot-link" href="{prefix}{file}" aria-label="{label}">
+        <img src="{prefix}{file}" alt="{escape(caption['alt'])}" width="{width}" height="{height}"{load}>
+        <span class="zoom" aria-hidden="true">↗</span>
+      </a>
+      <figcaption>{escape(caption['title'])}</figcaption>
+    </figure>'''
+
+
+def cards(items, links=None):
+    if links is not None and len(items) != len(links):
+        raise ValueError("Translated card count does not match the fixed link count")
+    result = []
+    for index, item in enumerate(items):
+        title = escape(item["title"])
+        if links is not None:
+            title = f'<a href="{links[index]}">{title} <span aria-hidden="true">↗</span></a>'
+        result.append(f'<article><h3>{title}</h3><p>{escape(item["body"])}</p></article>')
+    return "".join(result)
+
+
+def cadence_table(hardware):
+    headers = hardware["tableHeaders"]
+    headings = "".join(f'<th scope="col">{escape(header)}</th>' for header in headers)
+    rows = []
+    for label, *values in hardware["rows"]:
+        if len(values) + 1 != len(headers):
+            raise ValueError("Hardware reporting table rows must match its headers")
+        cells = "".join(f"<td>{escape(value)}</td>" for value in values)
+        rows.append(f'<tr><th scope="row">{escape(label)}</th>{cells}</tr>')
+    return f'''<table aria-labelledby="hardware-title">
+          <thead><tr>{headings}</tr></thead>
+          <tbody>{"".join(rows)}</tbody>
+        </table>'''
+
+
+def render(lang, t):
+    prefix = "./" if lang == "en" else "../"
+    canonical = SITE + lang_path(lang)
+    if len(t["nav"]) != len(SECTIONS) or len(t["screenshots"]["items"]) != len(SHOTS):
+        raise ValueError(f"{lang} has an incorrect navigation or screenshot count")
+    ui = t["ui"]
+    alternate = "".join(
+        f'<link rel="alternate" hreflang="{key}" href="{SITE}{lang_path(key)}">'
+        for key in LANGUAGES
+    )
+    nav_links = "".join(
+        f'<a href="#{key}">{escape(label)}</a>' for key, label in zip(SECTIONS, t["nav"], strict=True)
+    )
+    language_links = []
+    for key, name in LANGUAGES.items():
+        current = ' aria-current="page"' if key == lang else ""
+        language_links.append(
+            f'<a href="{prefix}{lang_path(key)}" lang="{key}" hreflang="{key}"{current}>{name}</a>'
+        )
+    start_links = "".join(
+        f'<a class="text-link" href="{url}">{escape(label)} <span aria-hidden="true">↗</span></a>'
+        for url, label in zip(START_LINKS, t["start"]["links"], strict=True)
+    )
+    images = t["screenshots"]["items"]
+    gallery = "\n".join(shot(key, caption, prefix, ui) for key, caption in zip(SHOTS, images, strict=True))
+    start_items = "".join(
+        f'<li><h3>{escape(item["title"])}</h3><p>{escape(item["body"])}</p></li>'
+        for item in t["start"]["items"]
+    )
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f4">
+  <title>{escape(t["title"])}</title>
+  <meta name="description" content="{escape(t["description"])}">
+  <link rel="canonical" href="{canonical}">
+  {alternate}<link rel="alternate" hreflang="x-default" href="{SITE}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{escape(t["title"])}">
+  <meta property="og:description" content="{escape(t["description"])}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="{SITE}assets/history-landscape.png">
+  <meta property="og:image:alt" content="{escape(images[-1]["alt"])}">
+  <link rel="preload" as="image" href="{prefix}assets/map-portrait.png">
+  <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
+  <link rel="stylesheet" href="{prefix}style.css">
+  <script src="{prefix}app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">{escape(ui["skip"])}</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{prefix}{lang_path(lang)}"><img src="{prefix}favicon.svg" width="32" height="32" alt="">Spurenleser</a>
+      <nav class="section-nav" aria-label="{escape(ui["navigation"])}">{nav_links}</nav>
+      <nav class="languages" aria-label="{escape(ui["language"])}">{"".join(language_links)}</nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">{escape(t["hero"]["eyebrow"])}</p>
+        <h1 id="hero-title">{escape(t["hero"]["title"])}</h1>
+        <p class="lead">{escape(t["hero"]["description"])}</p>
+        <div class="hero-links">
+          <a class="button primary" href="#start">{escape(t["hero"]["primary"])} <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#screenshots">{escape(t["hero"]["secondary"])}</a>
+        </div>
+      </div>
+      <div class="hero-image">{shot(SHOTS[0], images[0], prefix, ui, hero=True)}</div>
+    </section>
+    <section class="features band" id="features" aria-labelledby="features-title">
+      <div class="wrap"><h2 id="features-title">{escape(t["features"]["title"])}</h2>
+      <div class="cards">{cards(t["features"]["items"])}</div></div>
+    </section>
+    <section class="wrap block" id="tracker" aria-labelledby="tracker-title">
+      <h2 id="tracker-title">{escape(t["tracker"]["title"])}</h2>
+      <div class="cards">{cards(t["tracker"]["items"])}</div>
+    </section>
+    <section class="wrap block" id="screenshots" aria-labelledby="screenshots-title">
+      <h2 id="screenshots-title">{escape(t["screenshots"]["title"])}</h2>
+      <p class="note">{escape(t["screenshots"]["notice"])}</p>
+      <div class="gallery">{gallery}</div>
+    </section>
+    <div class="band">
+      <section class="wrap block" id="system" aria-labelledby="system-title">
+        <h2 id="system-title">{escape(t["system"]["title"])}</h2>
+        <p class="section-intro">{escape(t["system"]["body"])}</p>
+        <div class="cards system-items">{cards(t["system"]["items"])}</div>
+      </section>
+      <section class="wrap hardware" id="hardware" aria-labelledby="hardware-title">
+        <div class="hardware-inner"><h2 id="hardware-title">{escape(t["hardware"]["title"])}</h2>
+        <p>{escape(t["hardware"]["body"])}</p></div>
+        <div class="cadence">
+          {cadence_table(t["hardware"])}
+          <p>{escape(t["hardware"]["note"])}</p>
+        </div>
+      </section>
+    </div>
+    <section class="wrap block" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">{escape(t["limits"]["title"])}</h2>
+      <div class="cards">{cards(t["limits"]["items"])}</div>
+    </section>
+    <section class="wrap block getting-started" id="start" aria-labelledby="start-title">
+      <div>
+        <h2 id="start-title">{escape(t["start"]["title"])}</h2>
+        <div class="start-links">{start_links}</div>
+      </div>
+      <ol class="steps">{start_items}</ol>
+    </section>
+    <section class="band" id="docs" aria-labelledby="docs-title">
+      <div class="wrap block">
+        <h2 id="docs-title">{escape(t["docs"]["title"])}</h2>
+        <p class="note">{escape(t["docs"]["note"])}</p>
+        <div class="cards doc-items">{cards(t["docs"]["items"], DOC_LINKS)}</div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <p>{escape(t["footer"])}</p>
+      <a href="{GITHUB}spurenleser/tree/{BRANCH}">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+  <dialog class="lightbox" aria-label="{escape(ui["enlarge"])}">
+    <div class="lightbox-body">
+      <form method="dialog"><button autofocus aria-label="{escape(ui["close"])}">×</button></form>
+      <img alt="">
+      <p></p>
+    </div>
+  </dialog>
+</body>
+</html>
+'''
+
+
+def main():
+    content = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
+    if set(content) != set(LANGUAGES):
+        raise ValueError("Expected translations for English, Russian, and Ukrainian")
+    pages = {lang: render(lang, content[lang]) for lang in LANGUAGES}
+    (PUBLIC / "assets").mkdir(parents=True, exist_ok=True)
+    for key in SHOTS:
+        image = f"assets/{key}.png"
+        shutil.copyfile(ROOT / image, PUBLIC / image)
+    for file in ("favicon.svg", "app.js", "style.css"):
+        shutil.copyfile(ROOT / file, PUBLIC / file)
+    for lang, page in pages.items():
+        dest = PUBLIC / lang_path(lang)
+        dest.mkdir(exist_ok=True)
+        (dest / "index.html").write_text(page, encoding="utf-8")
+    (PUBLIC / ".nojekyll").touch()
+    (PUBLIC / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+    sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for lang in LANGUAGES:
+        ElementTree.SubElement(ElementTree.SubElement(sitemap, "url"), "loc").text = SITE + lang_path(lang)
+    ElementTree.ElementTree(sitemap).write(PUBLIC / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    print("Built English, Russian, and Ukrainian pages in website/public/")
+
+
+if __name__ == "__main__":
+    main()

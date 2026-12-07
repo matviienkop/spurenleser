@@ -1,31 +1,59 @@
 # Hardware
 
-The prototype uses a LILYGO T-SIM7000G PCB 20200415 with ESP32-WROVER-E, 16 MiB flash and SIM7000G. Check the actual board revision and flash size before flashing another device.
+The supported board is LILYGO T-SIM7000G PCB 20200415 with an
+ESP32-WROVER-E, SIM7000G modem and 16 MiB flash. Check the revision and flash
+size before installing firmware. Other revisions can use different wiring
+or power circuits.
 
-| Signal | ESP32 pin |
+| Function | Connection |
 | --- | --- |
-| Modem UART TX / RX | 27 / 26 |
-| Modem DTR | 25 |
-| Modem PWRKEY | 4 |
-| SD CS / CLK / MOSI / MISO | 13 / 14 / 15 / 2 |
+| Modem UART1 | ESP32 TX GPIO27, RX GPIO26 |
+| Modem control | DTR GPIO25, PWRKEY GPIO4 |
+| GNSS antenna enable | SIM7000G GPIO48 |
+| microSD over SPI | CS GPIO13, CLK GPIO14, MOSI GPIO15, MISO GPIO2 |
+| Battery sense | GPIO35, ADC1 channel 7 |
+| USB console | UART0, 115200 baud |
 
-The main firmware and diagnostic firmware are separate ESP-IDF projects. Diagnostic logs can contain coordinates and modem identifiers; keep them private.
+Fit both antennas before field testing. The firmware uses GSM/2G for SMS and
+PPP. Check that the selected carrier supports both on the SIM and in the area
+where the tracker will operate.
 
-The tracker prefers SD at boot and falls back to its flash ring if SD cannot mount. It never formats the card automatically. App-only updates preserve commissioned-device NVS and journal partitions when the existing partition table matches the firmware README.
+The tracker prefers FAT microSD and falls back to a reserved 2 MiB flash
+journal when the card is absent or fails. The firmware leaves card formatting
+to the operator. When the ring fills, the oldest sector is overwritten,
+including events still waiting for upload. GPIO2 also participates in the
+ESP32 boot process. Remove the microSD card if it prevents USB downloader
+entry. See the [firmware board setup guide](https://github.com/matviienkop/spurenleser-firmware#readme).
 
-References:
+## Battery and external power
+
+On PCB 20200415, the GPIO35 divider connects to VVBAT downstream of the
+Q7 switch controlled by USB VBUS. When USB disconnects that branch from the
+cell, charge can appear unknown. Firmware infers external power from two
+successful low ADC readings below 1000 mV. An ADC error leaves the power
+source unknown. Battery-only measurements use an approximate voltage curve.
+Compare the reading with a multimeter before relying on it in the field.
+
+## Tracking schedule
+
+Firmware 0.9.0 sets the target timing from power, approximate charge and
+GNSS motion.
+
+| Power and motion state | Position interval | Upload attempt | Deep sleep |
+| --- | --- | --- | --- |
+| External power, any motion state | 30 seconds | 120 seconds | No |
+| Battery at least 50%, moving | 30 seconds | 120 seconds | No |
+| Battery at least 50%, stationary or unknown motion | 300 seconds | Each cycle | Between cycles |
+| Battery below 50%, or unknown power or charge | 900 seconds | Each cycle | Between cycles |
+
+Cellular exchange, SMS processing, OTA and GNSS acquisition can delay work.
+Movement is inferred from GNSS fixes. The firmware does not configure an
+accelerometer wake source, so a trip that starts during deep sleep may first
+appear at the next timer wake. Connecting USB while asleep takes effect at
+the next wake or reset.
+
+## Board references
 
 - [LILYGO board repository](https://github.com/Xinyuan-LilyGO/LilyGO-T-SIM7000G)
 - [PCB 20200415 schematic](https://github.com/Xinyuan-LilyGO/LilyGO-T-SIM7000G/blob/master/schematic/SIM7000G_20200415.pdf)
 - [ESP32-WROVER-E datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-wrover-e_esp32-wrover-ie_datasheet_en.pdf)
-
-## Battery sensing on PCB20200415
-
-The GPIO35 ADC divider is 100k/100k on VVBAT, after the VBUS-controlled Q7
-power switch. It does not directly sense the battery holder while USB is
-connected. Hardware testing with USB and an installed battery produced 284 mV,
-which firmware treats as an unavailable charge measurement. Firmware 0.6.0 infers
-USB power from two successful readings below 1000 mV; ADC errors do not imply USB.
-Battery-only operation
-must be checked separately. Measuring charge during USB power requires a
-separate sense connection; do not connect cell or USB voltage directly to a GPIO.

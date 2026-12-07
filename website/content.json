@@ -1,0 +1,707 @@
+{
+  "en": {
+    "title": "Spurenleser | Your own DIY GPS tracking solution",
+    "description": "Build your tracker, run your own server and follow its reported positions in the Android app.",
+    "nav": [
+      "Android app",
+      "Tracker",
+      "Screenshots",
+      "System",
+      "Hardware",
+      "Limits",
+      "Get started",
+      "Documentation"
+    ],
+    "hero": {
+      "eyebrow": "Self-hosted GPS tracking",
+      "title": "Your own DIY GPS tracking solution",
+      "description": "Build your tracker, run your own server and follow its reported positions in the Android app. Spurenleser brings the board, firmware, backend and app together in one system you set up and maintain.",
+      "primary": "Set up Spurenleser",
+      "secondary": "See the Android app"
+    },
+    "features": {
+      "title": "What you can do in the Android app",
+      "items": [
+        {
+          "title": "Check the last position",
+          "body": "See the last reported point on the map, when it was recorded and the reported battery or power status."
+        },
+        {
+          "title": "Review a route",
+          "body": "Choose a day and move the time slider to inspect recorded points along the route."
+        },
+        {
+          "title": "Add a tracker over Bluetooth",
+          "body": "The app finds nearby trackers, guides you through setup and links the device to your account. You do not need to type a device ID or scan a QR code. After setup, you can rename the tracker and manage its settings."
+        },
+        {
+          "title": "Lock the app",
+          "body": "Require biometrics or the phone's screen-lock credential before reopening the app."
+        },
+        {
+          "title": "Configure nearby or remotely",
+          "body": "Change tracker settings over authenticated Bluetooth or through the server command queue. The server stores the latest confirmed settings. The app can also prepare an SMS draft that you send yourself."
+        },
+        {
+          "title": "Choose your map",
+          "body": "Use OpenStreetMap without an API key or Google Maps with a configured key. The app supports light and dark themes and portrait and landscape layouts."
+        }
+      ]
+    },
+    "screenshots": {
+      "title": "Android screenshots",
+      "notice": "The Android emulator shows the Russian interface. The tracker name, battery state and route are synthetic.",
+      "items": [
+        {
+          "title": "Map and tracker status",
+          "alt": "Android map with the last position marked and the tracker status panel above it on the left"
+        },
+        {
+          "title": "Route history",
+          "alt": "Recorded route on a map with a date selector and time slider"
+        },
+        {
+          "title": "Device list",
+          "alt": "Device list with a compact tracker card and its reported status"
+        },
+        {
+          "title": "Tracker actions",
+          "alt": "Expanded tracker actions below the status panel on the map"
+        },
+        {
+          "title": "Rename a tracker",
+          "alt": "Dialog with a tracker name field and buttons to cancel or save"
+        },
+        {
+          "title": "History in landscape",
+          "alt": "Landscape route history with a top panel and navigation on the right"
+        }
+      ]
+    },
+    "system": {
+      "title": "How Spurenleser works",
+      "body": "The tracker keeps a local journal and uploads over cellular HTTPS. The app shows data the server has already received. A weak signal or a sleeping tracker can leave the last reported position out of date.",
+      "items": [
+        {
+          "title": "Tracker firmware",
+          "body": "ESP-IDF firmware for the ESP32 collects GNSS fixes, monitors power and queues records when the mobile network is unavailable."
+        },
+        {
+          "title": "Backend",
+          "body": "Run the Java and Spring Boot API with a MongoDB replica set. It stores device ownership, telemetry and command results, and serves signed firmware updates."
+        },
+        {
+          "title": "Android client",
+          "body": "Connect the app to your server, claim a prepared tracker over Bluetooth and view the data for devices you own."
+        }
+      ]
+    },
+    "hardware": {
+      "title": "Hardware and power",
+      "body": "Firmware is currently available for one board only: LILYGO T-SIM7000G, PCB revision 20200415. Other boards are not yet supported. The table shows target intervals for recording positions and attempting uploads. GPS acquisition and cellular operations can delay both.",
+      "tableHeaders": [
+        "Power and motion",
+        "Record",
+        "Upload"
+      ],
+      "rows": [
+        [
+          "External power",
+          "30 sec",
+          "2 min"
+        ],
+        [
+          "Battery at 50% or above, moving",
+          "30 sec",
+          "2 min"
+        ],
+        [
+          "Battery at 50% or above, stationary or motion unknown",
+          "5 min",
+          "5 min"
+        ],
+        [
+          "Battery below 50% or charge unknown on battery, or power source unknown",
+          "15 min",
+          "15 min"
+        ]
+      ],
+      "note": "When external power is detected, the intervals stay at 30 seconds and 2 minutes even if the battery charge is unavailable. The tracker determines motion from GPS fixes. During deep sleep, movement cannot wake the tracker because the firmware does not use an accelerometer. It checks for movement again when the timer wakes it."
+    },
+    "start": {
+      "title": "Set up your first tracker",
+      "items": [
+        {
+          "title": "Start the backend",
+          "body": "Run the Spring Boot API with a MongoDB replica set and give it an HTTPS address reachable by both Android and the tracker's mobile network."
+        },
+        {
+          "title": "Prepare the board",
+          "body": "Use a LILYGO T-SIM7000G, PCB revision 20200415, the only board currently supported. Follow the firmware guide to flash it over USB and provision its device credentials. Use a SIM with compatible SMS and packet data service."
+        },
+        {
+          "title": "Add the tracker in the app",
+          "body": "Install the app on Android 8 or later and sign in to your server. Open Devices and tap add: the app discovers the prepared tracker over Bluetooth and guides you through configuration and account attachment. Verify the first position outdoors."
+        }
+      ],
+      "links": [
+        "Read the setup guide",
+        "Build the Android app"
+      ]
+    },
+    "docs": {
+      "title": "Documentation and repositories",
+      "note": "The linked guides are in English.",
+      "items": [
+        {
+          "title": "Project overview",
+          "body": "Getting started, architecture, hardware and troubleshooting."
+        },
+        {
+          "title": "Android app",
+          "body": "Build instructions, user guide and device setup."
+        },
+        {
+          "title": "Tracker firmware",
+          "body": "ESP-IDF setup, USB provisioning and power policy."
+        },
+        {
+          "title": "Backend",
+          "body": "API, MongoDB setup, deployment and recovery."
+        },
+        {
+          "title": "OTA publication",
+          "body": "Board compatibility, signing and firmware catalog publication."
+        }
+      ]
+    },
+    "footer": "Spurenleser is a prototype. Setup requires a supported board and a server you maintain. Each device has one owner, with no account sharing.",
+    "ui": {
+      "skip": "Skip to content",
+      "navigation": "Main navigation",
+      "language": "Language",
+      "close": "Close screenshot",
+      "enlarge": "Enlarge screenshot"
+    },
+    "tracker": {
+      "title": "What the tracker does",
+      "items": [
+        {
+          "title": "Request a position by SMS",
+          "body": "Authorized senders can use LOC to receive the last known coordinates, their age when available and a Google Maps link. STATUS reports device status. Location replies are sent only on request; LOC does not guarantee a fresh fix."
+        },
+        {
+          "title": "Update automatically over the air",
+          "body": "The tracker checks for new firmware over cellular HTTPS on external power or with a fresh battery estimate above 70%. It checks the signature and board compatibility, finishes or aborts the update before sleeping, and rolls back if the new firmware fails startup."
+        },
+        {
+          "title": "Keep records without mobile internet",
+          "body": "Positions and events go to microSD, with internal flash as fallback. The tracker uploads queued records after connectivity returns. Flash holds roughly 3,580 events and overwrites the oldest when full; SD archives need manual retention management."
+        },
+        {
+          "title": "Report faults and recover the modem",
+          "body": "The server receives GNSS search time, last-fix age, cellular signal readings, restart reasons and upload errors. Repeated cellular link failures trigger network reattachment and then a modem power cycle. Diagnostics arrive through the same connection as positions."
+        }
+      ]
+    },
+    "limits": {
+      "title": "Before you build",
+      "items": [
+        {
+          "title": "LTE data with GSM/2G for SMS",
+          "body": "Firmware prefers LTE-M or NB-IoT for server data and updates, with GSM fallback. Between exchanges it returns to GSM/2G for SMS. Check local coverage and SIM support for both services. Mobile data and SMS may incur carrier charges."
+        },
+        {
+          "title": "Commands can wait for wake-up",
+          "body": "A sleeping tracker cannot receive commands or detect movement or a newly connected power supply. It checks again on timer wake or manual reset, so the start of a trip may be missed. Server commands run at the next tracker exchange."
+        },
+        {
+          "title": "Battery charge is an estimate",
+          "body": "Charge is estimated from battery voltage. This board disconnects the measurement circuit from the cell under USB power, so charge may be unavailable while plugged in. External power status does not prove that the cell is charging."
+        },
+        {
+          "title": "A route connects recorded samples",
+          "body": "Lines do not follow roads or reconstruct missing travel. The app breaks the line across gaps over 30 minutes. Buildings and poor satellite reception can leave gaps or inaccurate points. Refreshing the map reads the server; it does not request a new fix."
+        },
+        {
+          "title": "The app currently uses Russian",
+          "body": "This website is available in English, Russian and Ukrainian. The Android app currently has a Russian interface and runs on Android 8 or later."
+        },
+        {
+          "title": "Your server, external map providers",
+          "body": "Telemetry and received SMS are stored on your chosen server. The selected map provider receives the geographic areas you view. Google sign-in uses Google services when configured. The app does not upload the phone’s location or download offline map regions."
+        }
+      ]
+    }
+  },
+  "ru": {
+    "title": "Spurenleser | Ваша GPS-система своими руками",
+    "description": "Соберите трекер, запустите собственный сервер и просматривайте координаты в приложении Android.",
+    "nav": [
+      "Приложение",
+      "Трекер",
+      "Скриншоты",
+      "Устройство системы",
+      "Плата и питание",
+      "Ограничения",
+      "Установка",
+      "Документация"
+    ],
+    "hero": {
+      "eyebrow": "GPS-трекинг на своём сервере",
+      "title": "Ваша GPS-система своими руками",
+      "description": "Соберите трекер, запустите собственный сервер и просматривайте координаты в приложении Android. Spurenleser объединяет плату, прошивку, сервер и приложение в систему, которую вы настраиваете и обслуживаете сами.",
+      "primary": "Настроить Spurenleser",
+      "secondary": "Посмотреть приложение"
+    },
+    "features": {
+      "title": "Что можно сделать в приложении Android",
+      "items": [
+        {
+          "title": "Посмотреть последние координаты",
+          "body": "На карте видна последняя полученная точка. Рядом указаны время записи, заряд или источник питания по данным трекера."
+        },
+        {
+          "title": "Просмотреть маршрут",
+          "body": "Выберите день и перемещайте ползунок времени, чтобы посмотреть записанные точки на маршруте."
+        },
+        {
+          "title": "Добавить трекер через Bluetooth",
+          "body": "Приложение находит трекеры рядом, проводит по шагам настройки и привязывает устройство к аккаунту. Вводить ID устройства или сканировать QR-код не нужно. После добавления можно переименовать трекер и изменить его настройки."
+        },
+        {
+          "title": "Защитить доступ к приложению",
+          "body": "Можно включить блокировку приложения и открывать его по биометрии или с помощью кода разблокировки телефона."
+        },
+        {
+          "title": "Настроить рядом или удалённо",
+          "body": "Меняйте настройки трекера через защищённое подключение Bluetooth или очередь команд на сервере. Сервер хранит последние подтверждённые настройки. Приложение также может подготовить SMS, которое вы отправите сами."
+        },
+        {
+          "title": "Выбрать карту",
+          "body": "Используйте OpenStreetMap без API-ключа или Google Maps с настроенным ключом. В приложении есть светлая и тёмная темы, портретная и альбомная ориентации."
+        }
+      ]
+    },
+    "screenshots": {
+      "title": "Скриншоты приложения Android",
+      "notice": "Снимки сделаны в эмуляторе Android с русским интерфейсом. Название трекера, уровень заряда и маршрут вымышлены.",
+      "items": [
+        {
+          "title": "Карта и состояние трекера",
+          "alt": "Карта Android с отметкой последних координат и панелью состояния трекера над картой слева"
+        },
+        {
+          "title": "История маршрута",
+          "alt": "Маршрут на карте, выбор даты и ползунок времени"
+        },
+        {
+          "title": "Список устройств",
+          "alt": "Список устройств с компактной карточкой трекера и его состоянием"
+        },
+        {
+          "title": "Действия с трекером",
+          "alt": "Развёрнутое меню действий под панелью состояния трекера на карте"
+        },
+        {
+          "title": "Переименование трекера",
+          "alt": "Диалог с полем имени трекера и кнопками отмены и сохранения"
+        },
+        {
+          "title": "История в альбомной ориентации",
+          "alt": "История маршрута в альбомной ориентации с панелью сверху и навигацией справа"
+        }
+      ]
+    },
+    "system": {
+      "title": "Как работает Spurenleser",
+      "body": "Трекер ведёт локальный журнал и отправляет записи по HTTPS через мобильную сеть. Приложение показывает данные, которые уже получил сервер. При слабом сигнале или во время сна трекера координаты могут устареть.",
+      "items": [
+        {
+          "title": "Прошивка трекера",
+          "body": "Прошивка на ESP-IDF для ESP32 получает координаты GNSS, следит за питанием и сохраняет записи до восстановления связи."
+        },
+        {
+          "title": "Сервер",
+          "body": "API на Java и Spring Boot работает с набором реплик MongoDB. Он хранит сведения о владельцах, телеметрию и результаты команд, а также выдаёт подписанные обновления прошивки."
+        },
+        {
+          "title": "Клиент Android",
+          "body": "Подключите приложение к своему серверу, привяжите подготовленный трекер по Bluetooth и просматривайте данные своих устройств."
+        }
+      ]
+    },
+    "hardware": {
+      "title": "Плата и питание",
+      "body": "Сейчас прошивка есть только для одной платы: LILYGO T-SIM7000G, ревизия PCB 20200415. Другие платы пока не поддерживаются. В таблице указаны целевые интервалы записи координат и попыток отправки. Поиск спутников и работа мобильной сети могут увеличить эти интервалы.",
+      "tableHeaders": [
+        "Питание и движение",
+        "Запись",
+        "Отправка"
+      ],
+      "rows": [
+        [
+          "Внешнее питание",
+          "30 с",
+          "2 мин"
+        ],
+        [
+          "Заряд от 50%, трекер движется",
+          "30 с",
+          "2 мин"
+        ],
+        [
+          "Заряд от 50%, трекер на стоянке или движение не определено",
+          "5 мин",
+          "5 мин"
+        ],
+        [
+          "Питание от батареи с зарядом ниже 50% или неизвестным зарядом либо неизвестный источник питания",
+          "15 мин",
+          "15 мин"
+        ]
+      ],
+      "note": "При внешнем питании интервалы остаются 30 секунд и 2 минуты, даже если заряд определить не удалось. Трекер определяет движение по координатам GPS. Прошивка не использует акселерометр, поэтому во время глубокого сна движение не разбудит трекер. Он проверит движение при следующем пробуждении по таймеру."
+    },
+    "start": {
+      "title": "Настройка первого трекера",
+      "items": [
+        {
+          "title": "Запустите сервер",
+          "body": "Запустите API Spring Boot с набором реплик MongoDB. Укажите адрес HTTPS, доступный телефону и трекеру через мобильную сеть."
+        },
+        {
+          "title": "Подготовьте плату",
+          "body": "Используйте LILYGO T-SIM7000G ревизии PCB 20200415. Это единственная плата, для которой сейчас есть прошивка. Установите её через USB и подготовьте учётные данные устройства по инструкции. Для SIM-карты нужны SMS и совместимая мобильная передача данных."
+        },
+        {
+          "title": "Добавьте трекер в приложении",
+          "body": "Установите приложение на Android 8 или новее и войдите в аккаунт на своём сервере. Откройте «Устройства» и нажмите кнопку добавления: приложение найдёт подготовленный трекер через Bluetooth, проведёт по настройке и привяжет его к аккаунту. Проверьте первую отправку координат на улице."
+        }
+      ],
+      "links": [
+        "Открыть руководство по настройке",
+        "Собрать приложение Android"
+      ]
+    },
+    "docs": {
+      "title": "Документация и репозитории",
+      "note": "Руководства по ссылкам написаны на английском.",
+      "items": [
+        {
+          "title": "Обзор проекта",
+          "body": "Установка, устройство системы, оборудование и устранение неполадок."
+        },
+        {
+          "title": "Приложение Android",
+          "body": "Сборка, руководство пользователя и подключение трекера."
+        },
+        {
+          "title": "Прошивка трекера",
+          "body": "Настройка ESP-IDF, подготовка платы через USB и режимы питания."
+        },
+        {
+          "title": "Сервер",
+          "body": "API, настройка MongoDB, развёртывание и восстановление."
+        },
+        {
+          "title": "Публикация OTA-обновлений",
+          "body": "Совместимость плат, подпись и публикация прошивок в каталоге."
+        }
+      ]
+    },
+    "footer": "Spurenleser пока находится на стадии прототипа. Для установки нужны поддерживаемая плата и собственный сервер. У каждого трекера может быть только один владелец, общего доступа нет.",
+    "ui": {
+      "skip": "Перейти к содержанию",
+      "navigation": "Основная навигация",
+      "language": "Язык",
+      "close": "Закрыть скриншот",
+      "enlarge": "Увеличить скриншот"
+    },
+    "tracker": {
+      "title": "Что умеет трекер",
+      "items": [
+        {
+          "title": "Ответить на запрос по SMS",
+          "body": "Авторизованный отправитель может запросить командой LOC последние известные координаты, их возраст, если он известен, и ссылку на Google Maps. STATUS возвращает состояние устройства. Координаты по SMS отправляются только по запросу; LOC не гарантирует новое измерение."
+        },
+        {
+          "title": "Обновиться по воздуху автоматически",
+          "body": "Трекер проверяет новые прошивки через мобильную сеть по HTTPS при внешнем питании или свежей оценке заряда выше 70%. Он проверяет подпись и совместимость платы, завершает или отменяет обновление до ухода в сон. Если новая прошивка не проходит проверку запуска, плата возвращается к предыдущей."
+        },
+        {
+          "title": "Сохранить записи без мобильного интернета",
+          "body": "Координаты и события сохраняются на microSD, а при её недоступности во внутренней памяти. После восстановления связи трекер отправляет накопленные записи. Во флеш-памяти помещается около 3580 событий; при заполнении старые перезаписываются. Архивы на SD нужно очищать самостоятельно."
+        },
+        {
+          "title": "Передать диагностику и восстановить модем",
+          "body": "На сервер поступают время поиска спутников, возраст последней координаты, уровень сигнала сети, причины перезапусков и ошибки отправки. При повторных сбоях мобильного соединения плата заново подключается к сети, затем перезапускает модем. Диагностика передаётся по тому же каналу, что и координаты."
+        }
+      ]
+    },
+    "limits": {
+      "title": "Что учесть перед сборкой",
+      "items": [
+        {
+          "title": "LTE для данных, GSM/2G для SMS",
+          "body": "Прошивка предпочитает LTE-M или NB-IoT для обмена с сервером и обновлений, с резервной передачей через GSM. Между обменами модем возвращается в GSM/2G для SMS. Проверьте покрытие и поддержку обеих услуг вашей SIM-картой. Оператор может взимать плату за интернет и SMS."
+        },
+        {
+          "title": "Команды могут ждать пробуждения",
+          "body": "Во сне трекер не принимает команды, не определяет движение и подключение внешнего питания. Проверка происходит после пробуждения по таймеру или ручного сброса, поэтому начало поездки может пропасть. Команды с сервера выполняются при следующем обмене с трекером."
+        },
+        {
+          "title": "Заряд определяется приблизительно",
+          "body": "Процент рассчитывается по напряжению аккумулятора. При USB-питании схема этой платы отключает измерительную цепь от батареи, поэтому заряд может быть недоступен. Признак внешнего питания сам по себе не подтверждает зарядку аккумулятора."
+        },
+        {
+          "title": "Маршрут соединяет измеренные точки",
+          "body": "Линии не привязываются к дорогам и не восстанавливают пропущенные участки пути. При разрывах более 30 минут приложение прерывает линию. Здания и плохой приём спутников могут приводить к пропускам или неточным точкам. Обновление карты читает сервер, а не запрашивает новое измерение."
+        },
+        {
+          "title": "Приложение пока на русском",
+          "body": "Сайт доступен на русском, английском и украинском языках. В приложении Android сейчас русский интерфейс. Для установки нужен Android 8 или новее."
+        },
+        {
+          "title": "Свой сервер и внешние карты",
+          "body": "Телеметрия и полученные SMS хранятся на выбранном вами сервере. Поставщик карты получает сведения о просматриваемых областях. Вход через Google использует сервисы Google, если он настроен. Приложение не отправляет местоположение телефона и не скачивает области карт для автономной работы."
+        }
+      ]
+    }
+  },
+  "uk": {
+    "title": "Spurenleser | Ваша GPS-система власноруч",
+    "description": "Зберіть трекер, запустіть власний сервер і переглядайте координати в застосунку Android.",
+    "nav": [
+      "Застосунок",
+      "Трекер",
+      "Знімки екрана",
+      "Будова системи",
+      "Плата й живлення",
+      "Обмеження",
+      "Налаштування",
+      "Документація"
+    ],
+    "hero": {
+      "eyebrow": "GPS-трекінг на власному сервері",
+      "title": "Ваша GPS-система власноруч",
+      "description": "Зберіть трекер, запустіть власний сервер і переглядайте координати в застосунку Android. Spurenleser поєднує плату, прошивку, сервер і застосунок у систему, яку ви налаштовуєте й обслуговуєте самі.",
+      "primary": "Налаштувати Spurenleser",
+      "secondary": "Переглянути застосунок"
+    },
+    "features": {
+      "title": "Що можна зробити в застосунку Android",
+      "items": [
+        {
+          "title": "Переглянути останні координати",
+          "body": "На мапі видно останню отриману точку. Поруч показано час запису, заряд або джерело живлення за даними трекера."
+        },
+        {
+          "title": "Переглянути маршрут",
+          "body": "Оберіть день і пересувайте повзунок часу, щоб переглянути записані точки маршруту."
+        },
+        {
+          "title": "Додати трекер через Bluetooth",
+          "body": "Застосунок знаходить трекери поблизу, проводить кроками налаштування й прив’язує пристрій до облікового запису. Вводити ID пристрою чи сканувати QR-код не потрібно. Після додавання можна перейменувати трекер і змінити його налаштування."
+        },
+        {
+          "title": "Захистити доступ до застосунку",
+          "body": "Увімкніть блокування застосунку, щоб відкривати його за допомогою біометрії або коду розблокування телефона."
+        },
+        {
+          "title": "Налаштувати поруч або віддалено",
+          "body": "Змінюйте налаштування трекера через захищене з’єднання Bluetooth або чергу команд на сервері. Сервер зберігає останні підтверджені налаштування. Застосунок також може підготувати SMS, яке ви надішлете самі."
+        },
+        {
+          "title": "Вибрати мапу",
+          "body": "Використовуйте OpenStreetMap без API-ключа або Google Maps із налаштованим ключем. Застосунок підтримує світлу й темну теми, портретну й альбомну орієнтації."
+        }
+      ]
+    },
+    "screenshots": {
+      "title": "Знімки екрана застосунку Android",
+      "notice": "Знімки зроблено в емуляторі Android із російськомовним інтерфейсом. Назва трекера, рівень заряду й маршрут вигадані.",
+      "items": [
+        {
+          "title": "Мапа і стан трекера",
+          "alt": "Мапа Android із позначкою останніх координат і панеллю стану трекера над мапою ліворуч"
+        },
+        {
+          "title": "Історія маршруту",
+          "alt": "Маршрут на мапі, вибір дати й повзунок часу"
+        },
+        {
+          "title": "Список пристроїв",
+          "alt": "Список пристроїв із компактною карткою трекера та його станом"
+        },
+        {
+          "title": "Дії з трекером",
+          "alt": "Розгорнуте меню дій під панеллю стану трекера на мапі"
+        },
+        {
+          "title": "Перейменування трекера",
+          "alt": "Діалог із полем назви трекера й кнопками скасування та збереження"
+        },
+        {
+          "title": "Історія в альбомній орієнтації",
+          "alt": "Історія маршруту в альбомній орієнтації з панеллю вгорі й навігацією праворуч"
+        }
+      ]
+    },
+    "system": {
+      "title": "Як працює Spurenleser",
+      "body": "Трекер веде локальний журнал і надсилає записи через HTTPS мобільною мережею. Застосунок показує дані, які вже отримав сервер. Якщо сигнал слабкий або трекер спить, координати можуть застаріти.",
+      "items": [
+        {
+          "title": "Прошивка трекера",
+          "body": "Прошивка на ESP-IDF для ESP32 отримує координати GNSS, стежить за живленням і зберігає записи до відновлення зв'язку."
+        },
+        {
+          "title": "Сервер",
+          "body": "API на Java і Spring Boot працює з набором реплік MongoDB. Він зберігає відомості про власників, телеметрію й результати команд, а також надає підписані оновлення прошивки."
+        },
+        {
+          "title": "Клієнт Android",
+          "body": "Під'єднайте застосунок до свого сервера, прив'яжіть підготовлений трекер через Bluetooth і переглядайте дані своїх пристроїв."
+        }
+      ]
+    },
+    "hardware": {
+      "title": "Плата й живлення",
+      "body": "Наразі прошивка є лише для однієї плати: LILYGO T-SIM7000G, ревізія PCB 20200415. Інші плати поки не підтримуються. У таблиці наведено цільові інтервали запису координат і спроб надсилання. Пошук супутників і робота мобільної мережі можуть збільшити ці інтервали.",
+      "tableHeaders": [
+        "Живлення й рух",
+        "Запис",
+        "Надсилання"
+      ],
+      "rows": [
+        [
+          "Зовнішнє живлення",
+          "30 с",
+          "2 хв"
+        ],
+        [
+          "Заряд від 50%, трекер рухається",
+          "30 с",
+          "2 хв"
+        ],
+        [
+          "Заряд від 50%, трекер стоїть або рух не визначено",
+          "5 хв",
+          "5 хв"
+        ],
+        [
+          "Живлення від батареї із зарядом нижче за 50% чи невідомим зарядом або невідоме джерело живлення",
+          "15 хв",
+          "15 хв"
+        ]
+      ],
+      "note": "За зовнішнього живлення інтервали залишаються 30 секунд і 2 хвилини, навіть якщо заряд визначити не вдалося. Трекер визначає рух за GPS-координатами. Прошивка не використовує акселерометр, тому під час глибокого сну рух не розбудить трекер. Він перевірить рух після наступного пробудження за таймером."
+    },
+    "start": {
+      "title": "Як налаштувати перший трекер",
+      "items": [
+        {
+          "title": "Запустіть сервер",
+          "body": "Запустіть API Spring Boot із набором реплік MongoDB. Укажіть адресу HTTPS, доступну телефону й трекеру через мобільну мережу."
+        },
+        {
+          "title": "Підготуйте плату",
+          "body": "Використовуйте LILYGO T-SIM7000G ревізії PCB 20200415. Це єдина плата, для якої зараз є прошивка. Установіть її через USB та підготуйте облікові дані пристрою за інструкцією. SIM-картка має підтримувати SMS і сумісну мобільну передачу даних."
+        },
+        {
+          "title": "Додайте трекер у застосунку",
+          "body": "Установіть застосунок на Android 8 або новішу версію та ввійдіть до облікового запису на власному сервері. Відкрийте список пристроїв і натисніть кнопку додавання: застосунок знайде підготовлений трекер через Bluetooth, проведе налаштування та прив’яже його до облікового запису. Перевірте перше надсилання координат надворі."
+        }
+      ],
+      "links": [
+        "Відкрити посібник із налаштування",
+        "Зібрати застосунок Android"
+      ]
+    },
+    "docs": {
+      "title": "Документація та репозиторії",
+      "note": "Посібники за посиланнями написані англійською.",
+      "items": [
+        {
+          "title": "Огляд проєкту",
+          "body": "Встановлення, будова системи, обладнання й усунення несправностей."
+        },
+        {
+          "title": "Застосунок Android",
+          "body": "Збирання, посібник користувача й підключення трекера."
+        },
+        {
+          "title": "Прошивка трекера",
+          "body": "Налаштування ESP-IDF, підготовка плати через USB і режими живлення."
+        },
+        {
+          "title": "Сервер",
+          "body": "API, налаштування MongoDB, розгортання й відновлення."
+        },
+        {
+          "title": "Публікація OTA-оновлень",
+          "body": "Сумісність плат, підписування й публікація прошивок у каталозі."
+        }
+      ]
+    },
+    "footer": "Spurenleser ще на стадії прототипу. Для встановлення потрібні підтримувана плата й власний сервер. У кожного трекера може бути лише один власник, спільного доступу немає.",
+    "ui": {
+      "skip": "Перейти до вмісту",
+      "navigation": "Головна навігація",
+      "language": "Мова",
+      "close": "Закрити знімок",
+      "enlarge": "Збільшити знімок"
+    },
+    "tracker": {
+      "title": "Що вміє трекер",
+      "items": [
+        {
+          "title": "Відповісти на запит через SMS",
+          "body": "Авторизований відправник може командою LOC отримати останні відомі координати, їхній вік, якщо він відомий, і посилання на Google Maps. STATUS повертає стан пристрою. Координати через SMS надсилаються лише на запит; LOC не гарантує нового вимірювання."
+        },
+        {
+          "title": "Оновитися автоматично через мережу",
+          "body": "Трекер перевіряє нові прошивки через мобільну мережу за HTTPS за зовнішнього живлення або свіжої оцінки заряду понад 70%. Він перевіряє підпис і сумісність плати, завершує або скасовує оновлення перед сном. Якщо нова прошивка не проходить перевірку запуску, плата повертається до попередньої."
+        },
+        {
+          "title": "Зберегти записи без мобільного інтернету",
+          "body": "Координати й події зберігаються на microSD, а якщо вона недоступна, у внутрішній пам’яті. Після відновлення зв’язку трекер надсилає накопичені записи. Флеш-пам’ять вміщує близько 3580 подій; після заповнення старі перезаписуються. Архіви на SD потрібно очищати самостійно."
+        },
+        {
+          "title": "Надіслати діагностику й відновити модем",
+          "body": "Сервер отримує час пошуку супутників, вік останньої координати, рівень сигналу мережі, причини перезапусків і помилки надсилання. За повторних збоїв мобільного з’єднання плата повторно під’єднується до мережі, потім перезапускає модем. Діагностика надходить тим самим каналом, що й координати."
+        }
+      ]
+    },
+    "limits": {
+      "title": "Що врахувати перед збиранням",
+      "items": [
+        {
+          "title": "LTE для даних, GSM/2G для SMS",
+          "body": "Прошивка надає перевагу LTE-M або NB-IoT для обміну із сервером та оновлень, із резервною передачею через GSM. Між обмінами модем повертається до GSM/2G для SMS. Перевірте покриття та підтримку обох послуг вашою SIM-карткою. Оператор може стягувати плату за інтернет і SMS."
+        },
+        {
+          "title": "Команди можуть чекати пробудження",
+          "body": "Під час сну трекер не приймає команди, не визначає рух і під’єднання зовнішнього живлення. Він перевіряє їх після пробудження за таймером або ручного скидання, тому початок поїздки може бути пропущений. Команди із сервера виконуються під час наступного обміну з трекером."
+        },
+        {
+          "title": "Заряд визначається приблизно",
+          "body": "Відсоток розраховується за напругою акумулятора. За USB-живлення схема цієї плати від’єднує вимірювальне коло від батареї, тому заряд може бути недоступний. Ознака зовнішнього живлення сама собою не підтверджує заряджання акумулятора."
+        },
+        {
+          "title": "Маршрут з’єднує виміряні точки",
+          "body": "Лінії не прив’язуються до доріг і не відновлюють пропущені ділянки шляху. За розривів понад 30 хвилин застосунок перериває лінію. Будівлі й поганий прийом супутників можуть спричиняти пропуски або неточні точки. Оновлення мапи читає сервер, а не запитує нове вимірювання."
+        },
+        {
+          "title": "Застосунок поки російською",
+          "body": "Сайт доступний українською, англійською та російською. Застосунок Android наразі має російський інтерфейс. Для встановлення потрібен Android 8 або новіший."
+        },
+        {
+          "title": "Власний сервер і зовнішні мапи",
+          "body": "Телеметрія й отримані SMS зберігаються на вибраному вами сервері. Постачальник мапи отримує відомості про області, які ви переглядаєте. Вхід через Google використовує сервіси Google, якщо його налаштовано. Застосунок не надсилає місцеположення телефона й не завантажує області мап для автономної роботи."
+        }
+      ]
+    }
+  }
+}
