@@ -126,7 +126,10 @@
     <section class="wrap block getting-started" id="start" aria-labelledby="start-title">
       <div>
         <h2 id="start-title">Set up your first tracker</h2>
-        <div class="start-links"><a class="text-link" href="https://github.com/matviienkop/spurenleser/blob/codex/spurenleser-rename-20261207/docs/getting-started.md">Read the setup guide <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/matviienkop/spurenleser-android-client/blob/codex/spurenleser-rename-20261207/docs/building.md">Build the Android app <span aria-hidden="true">↗</span></a></div>
+        <div class="start-links">
+          <a class="button primary" href="install/">USB firmware installer</a>
+          <a class="text-link" href="https://github.com/matviienkop/spurenleser/blob/main/docs/getting-started.md">Read the setup guide <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/matviienkop/spurenleser-android-client/blob/main/docs/building.md">Build the Android app <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <ol class="steps"><li><h3>Start the backend</h3><p>Run the Spring Boot API with a MongoDB replica set and give it an HTTPS address reachable by both Android and the tracker&#x27;s mobile network.</p></li><li><h3>Prepare the board</h3><p>Use a LILYGO T-SIM7000G, PCB revision 20200415, the only board currently supported. Follow the firmware guide to flash it over USB and provision its device credentials. Use a SIM with compatible SMS and packet data service.</p></li><li><h3>Add the tracker in the app</h3><p>Install the app on Android 8 or later and sign in to your server. Open Devices and tap add: the app discovers the prepared tracker over Bluetooth and guides you through configuration and account attachment. Verify the first position outdoors.</p></li></ol>
     </section>
@@ -134,14 +137,14 @@
       <div class="wrap block">
         <h2 id="docs-title">Documentation and repositories</h2>
         <p class="note">The linked guides are in English.</p>
-        <div class="cards doc-items"><article><h3><a href="https://github.com/matviienkop/spurenleser/blob/codex/spurenleser-rename-20261207/README.md">Project overview <span aria-hidden="true">↗</span></a></h3><p>Getting started, architecture, hardware and troubleshooting.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-android-client/blob/codex/spurenleser-rename-20261207/README.md">Android app <span aria-hidden="true">↗</span></a></h3><p>Build instructions, user guide and device setup.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-firmware/blob/codex/spurenleser-rename-20261207/README.md">Tracker firmware <span aria-hidden="true">↗</span></a></h3><p>ESP-IDF setup, USB provisioning and power policy.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-backend/blob/codex/spurenleser-rename-20261207/README.md">Backend <span aria-hidden="true">↗</span></a></h3><p>API, MongoDB setup, deployment and recovery.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-backend/blob/codex/spurenleser-rename-20261207/firmware/README.md">OTA publication <span aria-hidden="true">↗</span></a></h3><p>Board compatibility, signing and firmware catalog publication.</p></article></div>
+        <div class="cards doc-items"><article><h3><a href="https://github.com/matviienkop/spurenleser/blob/main/README.md">Project overview <span aria-hidden="true">↗</span></a></h3><p>Getting started, architecture, hardware and troubleshooting.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-android-client/blob/main/README.md">Android app <span aria-hidden="true">↗</span></a></h3><p>Build instructions, user guide and device setup.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-firmware/blob/main/README.md">Tracker firmware <span aria-hidden="true">↗</span></a></h3><p>ESP-IDF setup, USB provisioning and power policy.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-backend/blob/main/README.md">Backend <span aria-hidden="true">↗</span></a></h3><p>API, MongoDB setup, deployment and recovery.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-backend/blob/main/firmware/README.md">OTA publication <span aria-hidden="true">↗</span></a></h3><p>Board compatibility, signing and firmware catalog publication.</p></article></div>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap footer-inner">
       <p>Spurenleser is a prototype. Setup requires a supported board and a server you maintain. Each device has one owner, with no account sharing.</p>
-      <a href="https://github.com/matviienkop/spurenleser/tree/codex/spurenleser-rename-20261207">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/matviienkop/spurenleser/tree/main">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
   <dialog class="lightbox" aria-label="Enlarge screenshot">

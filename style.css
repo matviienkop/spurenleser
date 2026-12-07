@@ -150,3 +150,26 @@ p { color: var(--muted); }
     .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cadence table { font-size: .82rem; }
 }
+
+.installer { max-width: 46rem; }
+.installer h1 { font-size: clamp(2.6rem, 7vw, 5rem); margin-block: .75rem 1rem; }
+.installer > p + p { margin-top: .75rem; }
+.installer fieldset {
+    display: grid;
+    gap: .75rem;
+    min-inline-size: 0;
+    margin: 1.5rem 0 1rem;
+    padding: .8rem 1rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--white);
+}
+.installer legend { padding-inline: .35rem; font-weight: 650; }
+.install-option, .install-confirm { display: flex; align-items: baseline; gap: .65rem; }
+.install-option span span { display: block; color: var(--muted); }
+.install-confirm { padding-top: .75rem; border-top: 1px solid var(--line); }
+.installer input { accent-color: var(--teal); }
+.installer input:focus-visible { outline: 3px solid #127664; outline-offset: 3px; }
+.installer button { margin-block: .85rem 1.25rem; cursor: pointer; }
+.installer button:disabled { opacity: .55; cursor: default; }
+.installer progress { width: 100%; margin-top: .75rem; accent-color: var(--teal); }

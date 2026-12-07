@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f4">
+  <title>Прошивання через USB | Spurenleser</title>
+  <meta name="description" content="Встановіть останню прошивку Spurenleser для LILYGO T-SIM7000G з 16 МБ флешпам&#x27;яті.">
+  <link rel="canonical" href="https://matviienkop.github.io/spurenleser/uk/install/">
+  <link rel="alternate" hreflang="en" href="https://matviienkop.github.io/spurenleser/install/"><link rel="alternate" hreflang="ru" href="https://matviienkop.github.io/spurenleser/ru/install/"><link rel="alternate" hreflang="uk" href="https://matviienkop.github.io/spurenleser/uk/install/"><link rel="alternate" hreflang="x-default" href="https://matviienkop.github.io/spurenleser/install/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <script type="module" src="../../installer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../uk/"><img src="../../favicon.svg" width="32" height="32" alt="">Spurenleser</a>
+      <nav class="languages" aria-label="Мова"><a href="../../install/" lang="en" hreflang="en">English</a><a href="../../ru/install/" lang="ru" hreflang="ru">Русский</a><a href="../../uk/install/" lang="uk" hreflang="uk" aria-current="page">Українська</a></nav>
+    </div>
+  </header>
+  <main class="wrap block installer" id="main" tabindex="-1">
+    <p class="eyebrow">LILYGO T-SIM7000G · 20200415</p>
+    <h1>Прошивання через USB</h1>
+    <p class="lead">Встановіть останню прошивку Spurenleser для LILYGO T-SIM7000G з 16 МБ флешпам&#x27;яті.</p>
+    <p>Відкрийте сторінку в Chrome або Edge на комп&#x27;ютері. Вийміть картку microSD і закрийте монітор послідовного порту. Підключіть трекер USB-кабелем із передаванням даних.</p>
+    <fieldset id="install-options" disabled autocomplete="off">
+      <legend>Виберіть режим встановлення</legend>
+      <label class="install-option">
+        <input type="radio" name="mode" value="update">
+        <span><strong>Оновлення трекера Spurenleser</strong><span>Інсталятор перевірить таблицю розділів tracker_ota_v1, запише прошивку й скине вибір завантажувального розділу OTA. Дані авторизації, налаштування й журнал телеметрії збережуться.</span></span>
+      </label>
+      <label class="install-option">
+        <input type="radio" name="mode" value="install">
+        <span><strong>Перше встановлення на нову плату</strong><span>Інсталятор запише завантажувач, таблицю розділів і прошивку. Вибирайте цей режим лише для нової плати. Після прошивання налаштуйте її за інструкцією.</span></span>
+      </label>
+      <label class="install-confirm"><input type="checkbox" id="board-confirmed"> Я перевірив маркування LILYGO T-SIM7000G і дату 20200415 на платі та вибрав відповідний режим.</label>
+    </fieldset>
+    <p id="install-status" role="status" data-messages="{&quot;loading&quot;: &quot;Завантажується інсталятор…&quot;, &quot;choose&quot;: &quot;Виберіть режим, щоб завантажити останню прошивку.&quot;, &quot;download&quot;: &quot;Завантаження й перевірка файлів прошивки…&quot;, &quot;ready&quot;: &quot;Файли перевірено. Підтвердьте модель плати й виберіть її USB-порт.&quot;, &quot;browser&quot;: &quot;Web Serial недоступний. Відкрийте сторінку через HTTPS у Chrome або Edge на комп&#x27;ютері.&quot;, &quot;library&quot;: &quot;Не вдалося завантажити інсталятор. Оновіть сторінку й повторіть спробу.&quot;, &quot;unavailable&quot;: &quot;Не вдалося завантажити або перевірити прошивку. Оновіть сторінку або спробуйте пізніше.&quot;, &quot;port&quot;: &quot;Виберіть послідовний USB-порт трекера.&quot;, &quot;connect&quot;: &quot;Підключення й перевірка флешпам&#x27;яті…&quot;, &quot;chip&quot;: &quot;Запис зупинено. Для цього режиму потрібен ESP32 із 16 МБ флешпам&#x27;яті.&quot;, &quot;layout&quot;: &quot;Запис зупинено. Таблиця розділів плати не відповідає tracker_ota_v1.&quot;, &quot;write&quot;: &quot;Триває запис прошивки. Не від&#x27;єднуйте USB-кабель.&quot;, &quot;done&quot;: &quot;Прошивку записано. Пристрій перезавантажено.&quot;, &quot;failed&quot;: &quot;Прошивання не завершено. Перевірте USB-кабель і закрийте монітор послідовного порту перед повторною спробою.&quot;}">Завантажується інсталятор…</p>
+    <p id="firmware-release" hidden>
+      Прошивка <strong id="firmware-version"></strong> · <a id="firmware-source">Коміт із вихідним кодом</a>
+    </p>
+    <progress id="flash-progress" max="100" aria-label="Хід запису" hidden></progress>
+    <button class="button primary" id="flash-button" type="button" disabled autocomplete="off">Вибрати USB-порт і прошити</button>
+    <noscript><p>Для прошивання через USB увімкніть JavaScript.</p></noscript>
+    <p><a href="https://github.com/matviienkop/spurenleser-firmware/blob/main/docs/board-setup.md">Інструкція з налаштування плати</a></p>
+  </main>
+</body>
+</html>

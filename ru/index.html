@@ -126,7 +126,10 @@
     <section class="wrap block getting-started" id="start" aria-labelledby="start-title">
       <div>
         <h2 id="start-title">Настройка первого трекера</h2>
-        <div class="start-links"><a class="text-link" href="https://github.com/matviienkop/spurenleser/blob/codex/spurenleser-rename-20261207/docs/getting-started.md">Открыть руководство по настройке <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/matviienkop/spurenleser-android-client/blob/codex/spurenleser-rename-20261207/docs/building.md">Собрать приложение Android <span aria-hidden="true">↗</span></a></div>
+        <div class="start-links">
+          <a class="button primary" href="install/">Прошивка через USB</a>
+          <a class="text-link" href="https://github.com/matviienkop/spurenleser/blob/main/docs/getting-started.md">Открыть руководство по настройке <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/matviienkop/spurenleser-android-client/blob/main/docs/building.md">Собрать приложение Android <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <ol class="steps"><li><h3>Запустите сервер</h3><p>Запустите API Spring Boot с набором реплик MongoDB. Укажите адрес HTTPS, доступный телефону и трекеру через мобильную сеть.</p></li><li><h3>Подготовьте плату</h3><p>Используйте LILYGO T-SIM7000G ревизии PCB 20200415. Это единственная плата, для которой сейчас есть прошивка. Установите её через USB и подготовьте учётные данные устройства по инструкции. Для SIM-карты нужны SMS и совместимая мобильная передача данных.</p></li><li><h3>Добавьте трекер в приложении</h3><p>Установите приложение на Android 8 или новее и войдите в аккаунт на своём сервере. Откройте «Устройства» и нажмите кнопку добавления: приложение найдёт подготовленный трекер через Bluetooth, проведёт по настройке и привяжет его к аккаунту. Проверьте первую отправку координат на улице.</p></li></ol>
     </section>
@@ -134,14 +137,14 @@
       <div class="wrap block">
         <h2 id="docs-title">Документация и репозитории</h2>
         <p class="note">Руководства по ссылкам написаны на английском.</p>
-        <div class="cards doc-items"><article><h3><a href="https://github.com/matviienkop/spurenleser/blob/codex/spurenleser-rename-20261207/README.md">Обзор проекта <span aria-hidden="true">↗</span></a></h3><p>Установка, устройство системы, оборудование и устранение неполадок.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-android-client/blob/codex/spurenleser-rename-20261207/README.md">Приложение Android <span aria-hidden="true">↗</span></a></h3><p>Сборка, руководство пользователя и подключение трекера.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-firmware/blob/codex/spurenleser-rename-20261207/README.md">Прошивка трекера <span aria-hidden="true">↗</span></a></h3><p>Настройка ESP-IDF, подготовка платы через USB и режимы питания.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-backend/blob/codex/spurenleser-rename-20261207/README.md">Сервер <span aria-hidden="true">↗</span></a></h3><p>API, настройка MongoDB, развёртывание и восстановление.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-backend/blob/codex/spurenleser-rename-20261207/firmware/README.md">Публикация OTA-обновлений <span aria-hidden="true">↗</span></a></h3><p>Совместимость плат, подпись и публикация прошивок в каталоге.</p></article></div>
+        <div class="cards doc-items"><article><h3><a href="https://github.com/matviienkop/spurenleser/blob/main/README.md">Обзор проекта <span aria-hidden="true">↗</span></a></h3><p>Установка, устройство системы, оборудование и устранение неполадок.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-android-client/blob/main/README.md">Приложение Android <span aria-hidden="true">↗</span></a></h3><p>Сборка, руководство пользователя и подключение трекера.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-firmware/blob/main/README.md">Прошивка трекера <span aria-hidden="true">↗</span></a></h3><p>Настройка ESP-IDF, подготовка платы через USB и режимы питания.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-backend/blob/main/README.md">Сервер <span aria-hidden="true">↗</span></a></h3><p>API, настройка MongoDB, развёртывание и восстановление.</p></article><article><h3><a href="https://github.com/matviienkop/spurenleser-backend/blob/main/firmware/README.md">Публикация OTA-обновлений <span aria-hidden="true">↗</span></a></h3><p>Совместимость плат, подпись и публикация прошивок в каталоге.</p></article></div>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap footer-inner">
       <p>Spurenleser пока находится на стадии прототипа. Для установки нужны поддерживаемая плата и собственный сервер. У каждого трекера может быть только один владелец, общего доступа нет.</p>
-      <a href="https://github.com/matviienkop/spurenleser/tree/codex/spurenleser-rename-20261207">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/matviienkop/spurenleser/tree/main">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
   <dialog class="lightbox" aria-label="Увеличить скриншот">
