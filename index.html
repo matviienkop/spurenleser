@@ -13,7 +13,7 @@
   <meta property="og:description" content="Build your tracker, run your own server and follow its reported positions in the Android app.">
   <meta property="og:url" content="https://matviienkop.github.io/spurenleser/">
   <meta property="og:image" content="https://matviienkop.github.io/spurenleser/assets/history-landscape.png">
-  <meta property="og:image:alt" content="Landscape route history with a top panel and navigation on the right">
+  <meta property="og:image:alt" content="Web app history panel with a date range and stop list next to a route with parking markers">
   <link rel="preload" as="image" href="./assets/map-portrait.png">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./style.css">
@@ -40,65 +40,79 @@
         </div>
       </div>
       <div class="hero-image"><figure class="shot">
-      <a class="shot-link" href="./assets/map-portrait.png" aria-label="Enlarge screenshot · Map and tracker status">
-        <img src="./assets/map-portrait.png" alt="Android map with the last position marked and the tracker status panel above it on the left" width="1080" height="2400" fetchpriority="high">
+      <a class="shot-link" href="./assets/map-portrait.png" aria-label="Enlarge screenshot · Map and map buttons">
+        <img src="./assets/map-portrait.png" alt="Android map with the tracker position, a status panel at the top and buttons for your location, the tracker, a route to it and zoom" width="1080" height="2400" fetchpriority="high">
         <span class="zoom" aria-hidden="true">↗</span>
       </a>
-      <figcaption>Map and tracker status</figcaption>
+      <figcaption>Map and map buttons</figcaption>
     </figure></div>
     </section>
     <section class="features band" id="features" aria-labelledby="features-title">
       <div class="wrap"><h2 id="features-title">What you can do in the Android app</h2>
-      <div class="cards"><article><h3>Check the last position</h3><p>See the last reported point on the map, when it was recorded and the reported battery or power status.</p></article><article><h3>Review a route</h3><p>Choose a day and move the time slider to inspect recorded points along the route.</p></article><article><h3>Add a tracker over Bluetooth</h3><p>The app finds nearby trackers, guides you through setup and links the device to your account. You do not need to type a device ID or scan a QR code. After setup, you can rename the tracker and manage its settings.</p></article><article><h3>Lock the app</h3><p>Require biometrics or the phone&#x27;s screen-lock credential before reopening the app.</p></article><article><h3>Configure nearby or remotely</h3><p>Change tracker settings over authenticated Bluetooth or through the server command queue. The server stores the latest confirmed settings. The app can also prepare an SMS draft that you send yourself.</p></article><article><h3>Choose your map</h3><p>Use OpenStreetMap without an API key or Google Maps with a configured key. The app supports light and dark themes and portrait and landscape layouts.</p></article></div></div>
+      <div class="cards"><article><h3>Check the last position</h3><p>See the last reported point on the map, when it was recorded and the reported battery or power status. Map buttons show your own location, center the tracker and open a route to it in your navigation app.</p></article><article><h3>Review a route</h3><p>Pick a period and move the time slider along the route. Stops longer than three minutes appear as parking markers with their start, end and duration.</p></article><article><h3>Add a tracker over Bluetooth</h3><p>The app finds nearby trackers, guides you through setup and links the device to your account. You do not need to type a device ID or scan a QR code. After setup, you can rename the tracker and manage its settings.</p></article><article><h3>Lock the app</h3><p>Require biometrics or the phone&#x27;s screen-lock credential before reopening the app.</p></article><article><h3>Configure nearby or remotely</h3><p>Change tracker settings over authenticated Bluetooth or through the server command queue, or apply a saved tracking profile. The server stores the latest confirmed settings. The app can also prepare an SMS draft that you send yourself.</p></article><article><h3>Choose your map</h3><p>Use OpenStreetMap without an API key or Google Maps with a configured key. The app supports light and dark themes and portrait and landscape layouts.</p></article></div></div>
     </section>
     <section class="wrap block" id="tracker" aria-labelledby="tracker-title">
       <h2 id="tracker-title">What the tracker does</h2>
       <div class="cards"><article><h3>Request a position by SMS</h3><p>Authorized senders can use LOC to receive the last known coordinates, their age when available and a Google Maps link. STATUS reports device status. Location replies are sent only on request; LOC does not guarantee a fresh fix.</p></article><article><h3>Update automatically over the air</h3><p>The tracker checks for new firmware over cellular HTTPS on external power or with a fresh battery estimate above 70%. It checks the signature and board compatibility, finishes or aborts the update before sleeping, and rolls back if the new firmware fails startup.</p></article><article><h3>Keep records without mobile internet</h3><p>Positions and events go to microSD, with internal flash as fallback. The tracker uploads queued records after connectivity returns. Flash holds roughly 3,580 events and overwrites the oldest when full; SD archives need manual retention management.</p></article><article><h3>Report faults and recover the modem</h3><p>The server receives GNSS search time, last-fix age, cellular signal readings, restart reasons and upload errors. Repeated cellular link failures trigger network reattachment and then a modem power cycle. Diagnostics arrive through the same connection as positions.</p></article></div>
     </section>
     <section class="wrap block" id="screenshots" aria-labelledby="screenshots-title">
-      <h2 id="screenshots-title">Android screenshots</h2>
-      <p class="note">The Android emulator shows the Russian interface. The tracker name, battery state and route are synthetic.</p>
+      <h2 id="screenshots-title">Screenshots</h2>
+      <p class="note">The Android emulator and the web demo show the Russian interface. Tracker names, battery levels, routes and stops are synthetic.</p>
       <div class="gallery"><figure class="shot">
-      <a class="shot-link" href="./assets/map-portrait.png" aria-label="Enlarge screenshot · Map and tracker status">
-        <img src="./assets/map-portrait.png" alt="Android map with the last position marked and the tracker status panel above it on the left" width="1080" height="2400" loading="lazy" decoding="async">
+      <a class="shot-link" href="./assets/map-portrait.png" aria-label="Enlarge screenshot · Map and map buttons">
+        <img src="./assets/map-portrait.png" alt="Android map with the tracker position, a status panel at the top and buttons for your location, the tracker, a route to it and zoom" width="1080" height="2400" loading="lazy" decoding="async">
         <span class="zoom" aria-hidden="true">↗</span>
       </a>
-      <figcaption>Map and tracker status</figcaption>
+      <figcaption>Map and map buttons</figcaption>
     </figure>
 <figure class="shot">
-      <a class="shot-link" href="./assets/history-portrait.png" aria-label="Enlarge screenshot · Route history">
-        <img src="./assets/history-portrait.png" alt="Recorded route on a map with a date selector and time slider" width="1080" height="2400" loading="lazy" decoding="async">
+      <a class="shot-link" href="./assets/history-portrait.png" aria-label="Enlarge screenshot · Route history with stops">
+        <img src="./assets/history-portrait.png" alt="Route across Warsaw with three parking stop markers, a time slider and a stops button" width="1080" height="2400" loading="lazy" decoding="async">
         <span class="zoom" aria-hidden="true">↗</span>
       </a>
-      <figcaption>Route history</figcaption>
+      <figcaption>Route history with stops</figcaption>
+    </figure>
+<figure class="shot">
+      <a class="shot-link" href="./assets/stops.png" aria-label="Enlarge screenshot · Stop list">
+        <img src="./assets/stops.png" alt="Dialog listing three stops with start and end times and their duration" width="1080" height="2400" loading="lazy" decoding="async">
+        <span class="zoom" aria-hidden="true">↗</span>
+      </a>
+      <figcaption>Stop list</figcaption>
+    </figure>
+<figure class="shot">
+      <a class="shot-link" href="./assets/profiles.png" aria-label="Enlarge screenshot · Tracking profiles">
+        <img src="./assets/profiles.png" alt="Dialog with the active tracking profile and a second profile to apply" width="1080" height="2400" loading="lazy" decoding="async">
+        <span class="zoom" aria-hidden="true">↗</span>
+      </a>
+      <figcaption>Tracking profiles</figcaption>
     </figure>
 <figure class="shot">
       <a class="shot-link" href="./assets/devices-portrait.png" aria-label="Enlarge screenshot · Device list">
-        <img src="./assets/devices-portrait.png" alt="Device list with a compact tracker card and its reported status" width="1080" height="2400" loading="lazy" decoding="async">
+        <img src="./assets/devices-portrait.png" alt="Device list with an online and an offline tracker, last contact time and battery level" width="1080" height="2400" loading="lazy" decoding="async">
         <span class="zoom" aria-hidden="true">↗</span>
       </a>
       <figcaption>Device list</figcaption>
     </figure>
-<figure class="shot">
-      <a class="shot-link" href="./assets/tracker-actions.png" aria-label="Enlarge screenshot · Tracker actions">
-        <img src="./assets/tracker-actions.png" alt="Expanded tracker actions below the status panel on the map" width="1080" height="2400" loading="lazy" decoding="async">
-        <span class="zoom" aria-hidden="true">↗</span>
-      </a>
-      <figcaption>Tracker actions</figcaption>
-    </figure>
-<figure class="shot">
-      <a class="shot-link" href="./assets/rename-tracker.png" aria-label="Enlarge screenshot · Rename a tracker">
-        <img src="./assets/rename-tracker.png" alt="Dialog with a tracker name field and buttons to cancel or save" width="1080" height="2400" loading="lazy" decoding="async">
-        <span class="zoom" aria-hidden="true">↗</span>
-      </a>
-      <figcaption>Rename a tracker</figcaption>
-    </figure>
 <figure class="shot shot-wide">
       <a class="shot-link" href="./assets/history-landscape.png" aria-label="Enlarge screenshot · History in landscape">
-        <img src="./assets/history-landscape.png" alt="Landscape route history with a top panel and navigation on the right" width="2400" height="1080" loading="lazy" decoding="async">
+        <img src="./assets/history-landscape.png" alt="Landscape route history with the panel on the left, map buttons and navigation on the right" width="2400" height="1080" loading="lazy" decoding="async">
         <span class="zoom" aria-hidden="true">↗</span>
       </a>
       <figcaption>History in landscape</figcaption>
+    </figure>
+<figure class="shot shot-wide">
+      <a class="shot-link" href="./assets/web-map.png" aria-label="Enlarge screenshot · Web app: last position">
+        <img src="./assets/web-map.png" alt="Web app map with the tracker position, a side navigation bar and a tracker card with battery, speed and coordinates" width="1920" height="1200" loading="lazy" decoding="async">
+        <span class="zoom" aria-hidden="true">↗</span>
+      </a>
+      <figcaption>Web app: last position</figcaption>
+    </figure>
+<figure class="shot shot-wide">
+      <a class="shot-link" href="./assets/web-history.png" aria-label="Enlarge screenshot · Web app: history and stops">
+        <img src="./assets/web-history.png" alt="Web app history panel with a date range and stop list next to a route with parking markers" width="1920" height="1200" loading="lazy" decoding="async">
+        <span class="zoom" aria-hidden="true">↗</span>
+      </a>
+      <figcaption>Web app: history and stops</figcaption>
     </figure></div>
     </section>
     <div class="band">

@@ -33,7 +33,7 @@
       </label>
       <label class="install-option">
         <input type="radio" name="mode" value="install">
-        <span><strong>First installation on a new board</strong><span>This writes a bootloader and partition table as well as firmware. Use this mode only on a new board. Follow the setup guide to provision it after flashing.</span></span>
+        <span><strong>First installation on a new board</strong><span>This writes a bootloader, partition table and firmware. Use only on a new board. Firmware 0.12.0 and later generates device keys automatically. After flashing, set the owner and network by SMS or in Android, then link the tracker to your account.</span></span>
       </label>
       <label class="install-confirm"><input type="checkbox" id="board-confirmed"> I checked that the board is a LILYGO T-SIM7000G marked 20200415 and selected the correct mode.</label>
     </fieldset>
@@ -44,7 +44,7 @@
     <progress id="flash-progress" max="100" aria-label="Flash progress" hidden></progress>
     <button class="button primary" id="flash-button" type="button" disabled autocomplete="off">Choose USB port and flash</button>
     <noscript><p>Enable JavaScript to use the USB installer.</p></noscript>
-    <p><a href="https://github.com/matviienkop/spurenleser-firmware/blob/main/docs/board-setup.md">Board setup and provisioning guide</a></p>
+    <p><a href="https://github.com/matviienkop/spurenleser-firmware/blob/main/docs/board-setup.md">Board setup guide</a></p>
   </main>
 </body>
 </html>
